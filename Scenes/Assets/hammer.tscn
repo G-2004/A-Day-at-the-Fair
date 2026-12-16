@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://dwhymkkufxffq"]
+
+[ext_resource type="Texture2D" uid="uid://w6v8f31wfy5a" path="res://Traditional_Assets/images/hammer.png" id="1_ee1ml"]
+[ext_resource type="Script" uid="uid://7ob1achljrj3" path="res://Scenes/Assets/hammer.gd" id="1_si05w"]
+
+[node name="Hammer" type="Node2D"]
+script = ExtResource("1_si05w")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -22)
+texture = ExtResource("1_ee1ml")
+
+[node name="Pivot" type="Marker2D" parent="."]

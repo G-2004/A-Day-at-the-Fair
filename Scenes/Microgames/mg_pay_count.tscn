@@ -1,0 +1,70 @@
+[gd_scene load_steps=7 format=3 uid="uid://bxl6sd2fu1amt"]
+
+[ext_resource type="Script" uid="uid://dxptpvg17ybqy" path="res://Scenes/Microgames/mg_pay_count.gd" id="1_2i4or"]
+[ext_resource type="Script" uid="uid://0qg2q3gvl5bt" path="res://Scenes/Microgames/hand.gd" id="2_5xbtt"]
+[ext_resource type="Texture2D" uid="uid://btnwumbo1xreg" path="res://Traditional_Assets/images/hand.png" id="3_gb45f"]
+[ext_resource type="Script" uid="uid://dgv2dqprfeyj6" path="res://Scenes/Microgames/coin_manager.gd" id="4_gb45f"]
+[ext_resource type="Texture2D" uid="uid://f5kjdb18sfkl" path="res://Traditional_Assets/images/paycount_mg_bg.png" id="5_gt1lp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2i4or"]
+size = Vector2(84, 168)
+
+[node name="MG_Pay_Count" type="Node2D"]
+script = ExtResource("1_2i4or")
+
+[node name="Hand" type="Area2D" parent="."]
+script = ExtResource("2_5xbtt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hand"]
+position = Vector2(46, 84)
+shape = SubResource("RectangleShape2D_2i4or")
+
+[node name="Sprite2D" type="Sprite2D" parent="Hand"]
+position = Vector2(46, 84)
+texture = ExtResource("3_gb45f")
+
+[node name="CoinManager" type="Node2D" parent="."]
+script = ExtResource("4_gb45f")
+
+[node name="ValueLocator" type="Node2D" parent="."]
+
+[node name="Score" type="Marker2D" parent="ValueLocator"]
+position = Vector2(160, 25)
+
+[node name="ValueHolder" type="Node2D" parent="."]
+
+[node name="CoinSpawnPoints" type="Node2D" parent="."]
+
+[node name="Marker2D" type="Marker2D" parent="CoinSpawnPoints"]
+position = Vector2(155, 80)
+
+[node name="Marker2D2" type="Marker2D" parent="CoinSpawnPoints"]
+position = Vector2(204, 59)
+
+[node name="Marker2D3" type="Marker2D" parent="CoinSpawnPoints"]
+position = Vector2(220, 94)
+
+[node name="Marker2D4" type="Marker2D" parent="CoinSpawnPoints"]
+position = Vector2(164, 137)
+
+[node name="Marker2D5" type="Marker2D" parent="CoinSpawnPoints"]
+position = Vector2(251, 91)
+
+[node name="Marker2D6" type="Marker2D" parent="CoinSpawnPoints"]
+position = Vector2(261, 37)
+
+[node name="Marker2D7" type="Marker2D" parent="CoinSpawnPoints"]
+position = Vector2(207, 124)
+
+[node name="Marker2D8" type="Marker2D" parent="CoinSpawnPoints"]
+position = Vector2(120, 65)
+
+[node name="background" type="Sprite2D" parent="."]
+z_index = -10
+position = Vector2(160, 90)
+texture = ExtResource("5_gt1lp")
+
+[connection signal="area_entered" from="Hand" to="Hand" method="_on_area_entered"]
+[connection signal="area_exited" from="Hand" to="Hand" method="_on_area_exited"]
+[connection signal="body_entered" from="Hand" to="Hand" method="_on_body_entered"]
+[connection signal="body_exited" from="Hand" to="Hand" method="_on_body_exited"]

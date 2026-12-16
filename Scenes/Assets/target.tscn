@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://d0mn7u3fh3idq"]
+
+[ext_resource type="Script" uid="uid://uorascf0rxkq" path="res://Scenes/Assets/target.gd" id="1_7tr3y"]
+[ext_resource type="Texture2D" uid="uid://dixwhy6kwwxcs" path="res://Traditional_Assets/images/target.png" id="2_7tr3y"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xlf6w"]
+radius = 32.0156
+
+[node name="Target" type="Area2D"]
+texture_filter = 1
+script = ExtResource("1_7tr3y")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_7tr3y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_xlf6w")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]

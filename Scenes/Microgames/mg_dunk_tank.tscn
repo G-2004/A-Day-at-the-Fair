@@ -1,0 +1,28 @@
+[gd_scene load_steps=6 format=3 uid="uid://b1gba1mie0rb2"]
+
+[ext_resource type="Script" uid="uid://berl4crwlewah" path="res://Scenes/Microgames/mg_dunk_tank.gd" id="1_vwqso"]
+[ext_resource type="PackedScene" uid="uid://d0mn7u3fh3idq" path="res://Scenes/Assets/target.tscn" id="2_bi8so"]
+[ext_resource type="Script" uid="uid://ccxqsc76dujc7" path="res://Scenes/Microgames/hit_manager.gd" id="3_qk68u"]
+[ext_resource type="Texture2D" uid="uid://xjrkw4nock5p" path="res://Traditional_Assets/images/dunk.png" id="4_bogyp"]
+[ext_resource type="Texture2D" uid="uid://nn1mah7y0jpb" path="res://Traditional_Assets/images/dunk_tank_mg_bg.png" id="5_b7kvg"]
+
+[node name="MG_Dunk_Tank" type="Node2D"]
+script = ExtResource("1_vwqso")
+
+[node name="ObjectManager" type="Node2D" parent="."]
+script = ExtResource("3_qk68u")
+
+[node name="Target" parent="ObjectManager" instance=ExtResource("2_bi8so")]
+z_index = 10
+position = Vector2(235, 69)
+
+[node name="DunkTank" type="Node2D" parent="ObjectManager"]
+
+[node name="Sprite2D" type="Sprite2D" parent="ObjectManager/DunkTank"]
+position = Vector2(127, 90)
+texture = ExtResource("4_bogyp")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = -10
+position = Vector2(160, 90)
+texture = ExtResource("5_b7kvg")

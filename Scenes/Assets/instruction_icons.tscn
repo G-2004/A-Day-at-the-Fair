@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://544jjnfxna4n"]
+
+[ext_resource type="Texture2D" uid="uid://cpbwlg24lmh1p" path="res://Traditional_Assets/images/keyboard.png" id="1_mw7y3"]
+
+[node name="InstructionIcons" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = 500
+texture = ExtResource("1_mw7y3")

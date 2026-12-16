@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://j0ibn2j0p386"]
+
+[ext_resource type="Texture2D" uid="uid://dksvn4xo4q2g5" path="res://gond.png" id="1_nch2e"]
+
+[node name="Gondola" type="Node2D"]
+
+[node name="pivot" type="Node2D" parent="."]
+
+[node name="Gondola_SPR" type="Sprite2D" parent="pivot"]
+position = Vector2(0, 9)
+texture = ExtResource("1_nch2e")

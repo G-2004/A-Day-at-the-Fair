@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://biuugk7qju7po"]
+
+[ext_resource type="Texture2D" uid="uid://45b7wrksuncc" path="res://balloon.png" id="1_nfnnr"]
+[ext_resource type="Script" uid="uid://cb2soiv3pf0mo" path="res://Scenes/Assets/balloon.gd" id="1_yo5j8"]
+[ext_resource type="AudioStream" uid="uid://k7vs7vxr44lf" path="res://Traditional_Assets/Audio/sfx_rubber_pop.mp3" id="3_u6rue"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_nfnnr"]
+radius = 5.5
+height = 15.5
+
+[node name="balloon" type="Area2D"]
+script = ExtResource("1_yo5j8")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(-0.5, -15)
+texture = ExtResource("1_nfnnr")
+region_rect = Rect2(0, 0, 11, 17)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 8.5)
+shape = SubResource("CapsuleShape2D_nfnnr")
+
+[node name="PopSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_u6rue")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]

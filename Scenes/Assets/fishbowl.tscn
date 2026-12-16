@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://duxjti5nma7wc"]
+
+[ext_resource type="Texture2D" uid="uid://144l3xobgiga" path="res://Traditional_Assets/images/fishbowl.png" id="1_r1gmy"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1ijvy"]
+radius = 7.0
+height = 56.0
+
+[node name="Fishbowl" type="Area2D" groups=["bowls"]]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_r1gmy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -21.5)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_1ijvy")

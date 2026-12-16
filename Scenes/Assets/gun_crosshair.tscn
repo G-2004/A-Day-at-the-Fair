@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://beybohujbevca"]
+
+[ext_resource type="Script" uid="uid://bfjk300cud6mu" path="res://Scenes/Assets/gun_crosshair.gd" id="1_s4o4x"]
+[ext_resource type="Texture2D" uid="uid://bpm002g23t7sw" path="res://Traditional_Assets/images/crosshair.png" id="1_um6o6"]
+
+[node name="GunCrosshair" type="Node2D"]
+script = ExtResource("1_s4o4x")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_um6o6")

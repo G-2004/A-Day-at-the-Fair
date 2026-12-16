@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://dohmw0ey6anlv"]
+
+[ext_resource type="Script" uid="uid://bldn2ni0jjof" path="res://Scenes/Assets/horse.gd" id="1_qcage"]
+[ext_resource type="Texture2D" uid="uid://bkxq4gir1f0w5" path="res://Traditional_Assets/images/horse1.png" id="2_qcage"]
+
+[node name="Horse" type="Node2D"]
+script = ExtResource("1_qcage")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, 17)
+texture = ExtResource("2_qcage")

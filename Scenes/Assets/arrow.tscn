@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://dk2qfyo31diq7"]
+
+[ext_resource type="Texture2D" uid="uid://l2fs8rvo2aay" path="res://Traditional_Assets/images/arrow.png" id="1_mbngd"]
+
+[node name="Arrow" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_mbngd")

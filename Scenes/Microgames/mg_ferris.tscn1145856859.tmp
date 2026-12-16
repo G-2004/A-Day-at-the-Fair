@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://bd02dn0k6t2wv"]
+
+[ext_resource type="PackedScene" uid="uid://bet1td0ie8k3u" path="res://ferris_wheel.tscn" id="1_t25qc"]
+
+[node name="MG_Ferris" type="Node2D"]
+
+[node name="FerrisWheel" parent="." instance=ExtResource("1_t25qc")]
+position = Vector2(164, 84)

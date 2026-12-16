@@ -1,0 +1,44 @@
+[gd_scene load_steps=6 format=3 uid="uid://dm1fc5jx3byko"]
+
+[ext_resource type="Script" uid="uid://dpeaeg2jth2oj" path="res://Scenes/Microgames/mg_strength.gd" id="1_ddaq4"]
+[ext_resource type="Script" uid="uid://lyd4tdda1ycp" path="res://Scenes/Microgames/bar_fill.gd" id="2_00ko1"]
+[ext_resource type="PackedScene" uid="uid://dwhymkkufxffq" path="res://Scenes/Assets/hammer.tscn" id="3_rsp14"]
+[ext_resource type="Texture2D" uid="uid://ca60cvj7w7f2c" path="res://Traditional_Assets/images/strength.png" id="4_5cljk"]
+[ext_resource type="Texture2D" uid="uid://cdpbtejrdmple" path="res://Traditional_Assets/images/hammer_mg_bg.png" id="5_yh811"]
+
+[node name="MG_Strength" type="Node2D"]
+script = ExtResource("1_ddaq4")
+
+[node name="BarFill" type="ColorRect" parent="."]
+z_index = 5
+offset_top = 5.0
+offset_right = 40.0
+offset_bottom = 9.0
+script = ExtResource("2_00ko1")
+
+[node name="HitZone" type="ColorRect" parent="."]
+z_index = 10
+offset_left = 25.0
+offset_top = 4.0
+offset_right = 65.0
+offset_bottom = 10.0
+color = Color(0, 0.900031, 0.215245, 1)
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_top = 5.0
+offset_right = 320.0
+offset_bottom = 9.0
+color = Color(0.573353, 0.109546, 0.121327, 1)
+
+[node name="Hammer" parent="." instance=ExtResource("3_rsp14")]
+z_index = 10
+position = Vector2(133, 124)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(166, 92)
+texture = ExtResource("4_5cljk")
+
+[node name="background" type="Sprite2D" parent="."]
+z_index = -10
+position = Vector2(160, 90)
+texture = ExtResource("5_yh811")

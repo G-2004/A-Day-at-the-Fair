@@ -1,0 +1,63 @@
+[gd_scene load_steps=3 format=3 uid="uid://doipjvala3kwf"]
+
+[ext_resource type="Script" uid="uid://o70nblt1qpte" path="res://Scenes/Microgames/mg_balloon_pop.gd" id="1_jnrkp"]
+[ext_resource type="Texture2D" uid="uid://bu230btv82bxr" path="res://Traditional_Assets/images/balloon_pop_mg_bg.png" id="2_csutk"]
+
+[node name="mg_balloon_pop" type="Node2D"]
+script = ExtResource("1_jnrkp")
+
+[node name="balloonSpawner" type="Node2D" parent="."]
+
+[node name="balloonContainer" type="Node2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(160, 90)
+texture = ExtResource("2_csutk")
+
+[node name="balloonSpawnPoints" type="Node2D" parent="."]
+
+[node name="Marker2D" type="Marker2D" parent="balloonSpawnPoints"]
+position = Vector2(160, 54)
+
+[node name="Marker2D2" type="Marker2D" parent="balloonSpawnPoints"]
+position = Vector2(160, 86)
+
+[node name="Marker2D3" type="Marker2D" parent="balloonSpawnPoints"]
+position = Vector2(160, 118)
+
+[node name="Marker2D4" type="Marker2D" parent="balloonSpawnPoints"]
+position = Vector2(191, 54)
+
+[node name="Marker2D5" type="Marker2D" parent="balloonSpawnPoints"]
+position = Vector2(191, 86)
+
+[node name="Marker2D6" type="Marker2D" parent="balloonSpawnPoints"]
+position = Vector2(191, 118)
+
+[node name="Marker2D7" type="Marker2D" parent="balloonSpawnPoints"]
+position = Vector2(222, 54)
+
+[node name="Marker2D8" type="Marker2D" parent="balloonSpawnPoints"]
+position = Vector2(222, 86)
+
+[node name="Marker2D9" type="Marker2D" parent="balloonSpawnPoints"]
+position = Vector2(222, 118)
+
+[node name="Marker2D10" type="Marker2D" parent="balloonSpawnPoints"]
+position = Vector2(98, 54)
+
+[node name="Marker2D11" type="Marker2D" parent="balloonSpawnPoints"]
+position = Vector2(98, 86)
+
+[node name="Marker2D12" type="Marker2D" parent="balloonSpawnPoints"]
+position = Vector2(98, 118)
+
+[node name="Marker2D13" type="Marker2D" parent="balloonSpawnPoints"]
+position = Vector2(129, 54)
+
+[node name="Marker2D14" type="Marker2D" parent="balloonSpawnPoints"]
+position = Vector2(129, 86)
+
+[node name="Marker2D15" type="Marker2D" parent="balloonSpawnPoints"]
+position = Vector2(129, 118)

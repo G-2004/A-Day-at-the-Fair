@@ -1,0 +1,152 @@
+...
+
+Godot made me make this a txt for some reason. Now should you download just this changelog you may remove .txt to turn it into a .md file depending on how you like to view text documents.
+FREQUENTLY NEEDED NOTES:
+	microgame scenes take up a 320 x 180 px screen size
+	
+TODO:
+	fix timer sprites poor timings
+	correct spawn time of microgame to during/before entrance animation
+	horse microgame needs code to make sure it's completable at any time limit
+	check quality of wheel speed change to make sure it is always completable
+	
+7/10/2026
+	"enough progress has been made at this point that I believe a changelog is of value"
+	Added:
+		+basic versions of duck shooting and balloon popping minigames
+		+Balloon sprite/asset
+		+Dummy background sprite
+		+Semi-complete minigame randomizer
+		Balloon location randomizer
+	Changed:
+		~Viewport Width and height.
+	Removed:
+		-Nothing just establishing my syntax
+
+7/11/2026
+	"I've realised I've come up with and used too many seperate naming schemes such as with _s and SnakeCase"
+	Added:
+		+Larger Balloon variant
+		+Audio manager
+		+Balloon pop sound effect
+	Changed:
+		~Balloon spawning rules
+		~Balloon sprite
+		~Folder structure
+	Removed:
+		
+7/29/2026
+"I used to love math and I still do but wow I've gotton worse at it"
+	Added:
+		+Visual representation for timer
+	Changed:
+	Removed:
+		
+7/29/2026
+"So what if all possible games were in an array and we took one out at random for the player. Once we hit all games only then will it reset and you can get a repeat"
+"There should be a variable that tracks the last game so that if the next game in the new array is the same it gets sent to the back"
+	Added:
+		+basic lives and score systems
+	Changed:
+	Removed:
+		
+8/2/2026
+"I want that b*tch to feel heavier (the ferris wheel)"
+	Added:
+		+ferris wheel basic rotation logic
+		+ferris wheel basic asset
+	Changed:
+	Removed:
+		
+8/3/2026
+"feeling slightly more accomplished and kinda having fun when playtesting"
+	Added:
+		+ferris wheel is now playable minigame
+		+Ferris wheel minigame now should be completable no matter the amount of time provided.
+	Changed:
+		~improved code for selecting microgames to reduce repeats and make player go through all microgames before repeating
+		(code may still repeat two in a row if one game is the end of the array and the start of the next)
+	Removed:
+
+8/5/2026
+"feeling slightly more accomplished and kinda having fun when playtesting"
+	Added:
+		+Setup for future transitions between game
+		+Score and lives remaining visible during transition time
+	Changed:
+		~Code no longer permits the same game to be played twice in a row
+	Removed:
+		
+8/8/2026
+"I love my horsey and my horsey loves me"
+	Added:
+		+horse microgame basic outline
+	Changed:
+	Removed:
+
+8/10/2026
+"cars"
+	Added:
+		+horse microgame now has ai horses
+		+basic car/bumper car
+	Changed:
+	Removed:
+
+8/11/2026
+"cars ... crash"
+	Added:
+		+target/obstacle cars for bumper car minigame
+		+basic obstacle spawning for bc mg
+		+mvp bumper car microgame
+	Changed:
+	Removed:
+
+8/15/2026
+"coins n dunks." "I'm starting to enjoy playtesting a lot"
+	Added:
+		+pay up microgame mvp version
+		+began work on dunk tank microgame
+	Changed:
+	Removed:
+		
+8/16/2026
+"Strength"
+	Added:
+		+mvp dunk tank microgame
+		+mvp strength microgame
+	Changed:
+	Removed:
+
+8/17/2026
+"PRODUCTIVITY but also still depression ... :/"
+	Added:
+		+fishbowl game mvp version
+		+mvp wasd microgame
+	Changed:
+	Removed:
+
+8/17/2026
+"Ate too many marshmallows"
+	Added:
+		+Instruction icons
+		+All microgames must now contain a controls array
+	Changed:
+		~order of operations for transitioning between microgames in transition and microgame manager.
+		~prepare microgame is now seperate from starting microgame
+	Removed:
+		
+9/1/2026
+"Yeah this was actually done last month"
+	Added:
+	Changed:
+		~horse microgame now has updated sprites
+	Removed:
+		
+9/2/2026
+"Yeah this was actually done last month"
+	Added:
+		+useless settings button
+	Changed:
+		~play button now has sprite
+		~quit button now has sprite
+	Removed:

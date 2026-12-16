@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://cjfrthfuvql8o"]
+
+[ext_resource type="Script" uid="uid://dcv450678u4qs" path="res://Scenes/Assets/coin.gd" id="1_28rpu"]
+[ext_resource type="Texture2D" uid="uid://2qgkdeh1qa5d" path="res://wheel.png" id="1_dn2t0"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_28rpu"]
+radius = 58.0345
+
+[node name="Coin" type="Area2D" groups=["coin"]]
+script = ExtResource("1_28rpu")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_dn2t0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_28rpu")

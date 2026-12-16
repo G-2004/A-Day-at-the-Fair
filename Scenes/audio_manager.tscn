@@ -1,0 +1,30 @@
+[gd_scene load_steps=8 format=3 uid="uid://c430ju8dfjq04"]
+
+[ext_resource type="Script" uid="uid://c10tmjjv42dvg" path="res://Scenes/audio_manager.gd" id="1_4tj6f"]
+[ext_resource type="AudioStream" uid="uid://k7vs7vxr44lf" path="res://Traditional_Assets/Audio/sfx_rubber_pop.mp3" id="1_sm2tf"]
+[ext_resource type="AudioStream" uid="uid://blcs7e71fnilw" path="res://Traditional_Assets/Audio/Coin_Pickup/coin_pickup_01.ogg" id="3_hhwve"]
+[ext_resource type="AudioStream" uid="uid://dmmtxid2cq616" path="res://Traditional_Assets/Audio/Coin_Pickup/coin_pickup_02.ogg" id="4_qixve"]
+[ext_resource type="AudioStream" uid="uid://b5oyaj8gdxx2j" path="res://Traditional_Assets/Audio/Coin_Pickup/coin_pickup_03.ogg" id="5_0hehx"]
+[ext_resource type="AudioStream" uid="uid://di3g5syg5d1gl" path="res://Traditional_Assets/Audio/sfx_mg_victory.mp3" id="6_mjqhu"]
+[ext_resource type="AudioStream" uid="uid://n8r78sk7ptt4" path="res://Traditional_Assets/Audio/sfx_mg_loss.mp3" id="7_5kf6k"]
+
+[node name="AudioManager" type="Node"]
+script = ExtResource("1_4tj6f")
+
+[node name="Pop_sfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("1_sm2tf")
+
+[node name="CoinPickup01_sfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_hhwve")
+
+[node name="CoinPickup02_sfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_qixve")
+
+[node name="CoinPickup03_sfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_0hehx")
+
+[node name="MGWin_sfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_mjqhu")
+
+[node name="MGLoss_sfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_5kf6k")

@@ -1,0 +1,146 @@
+[gd_scene load_steps=12 format=3 uid="uid://b75jqewyehunk"]
+
+[ext_resource type="Script" uid="uid://dj34ye5d4p05b" path="res://Scenes/transition.gd" id="1_jnsx0"]
+[ext_resource type="Texture2D" uid="uid://b6jgst3hxbpo3" path="res://simple_trans.png" id="2_vlteq"]
+[ext_resource type="Script" uid="uid://17jrhl3qvwqg" path="res://Scenes/animation_player.gd" id="3_3nmoj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nshyj"]
+atlas = ExtResource("2_vlteq")
+region = Rect2(0, 0, 322, 182)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0y44x"]
+atlas = ExtResource("2_vlteq")
+region = Rect2(322, 0, 322, 182)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mkumt"]
+atlas = ExtResource("2_vlteq")
+region = Rect2(644, 0, 322, 182)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s7ldf"]
+atlas = ExtResource("2_vlteq")
+region = Rect2(966, 0, 322, 182)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0slgg"]
+atlas = ExtResource("2_vlteq")
+region = Rect2(1288, 0, 322, 182)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j2wpc"]
+atlas = ExtResource("2_vlteq")
+region = Rect2(1610, 0, 322, 182)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dprd5"]
+atlas = ExtResource("2_vlteq")
+region = Rect2(1932, 0, 322, 182)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_slooa"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nshyj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0y44x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mkumt")
+}],
+"loop": false,
+"name": &"cover",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nshyj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0y44x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mkumt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s7ldf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0slgg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j2wpc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dprd5")
+}],
+"loop": false,
+"name": &"default",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s7ldf")
+}],
+"loop": false,
+"name": &"hold",
+"speed": 30.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0slgg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j2wpc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dprd5")
+}],
+"loop": false,
+"name": &"reveal",
+"speed": 30.0
+}]
+
+[node name="Transition" type="Node2D"]
+script = ExtResource("1_jnsx0")
+
+[node name="ScoreLocator" type="Node2D" parent="."]
+
+[node name="Score" type="Marker2D" parent="ScoreLocator"]
+position = Vector2(160, 25)
+
+[node name="ScoreHolder" type="Node2D" parent="."]
+
+[node name="Directive" type="Node2D" parent="."]
+
+[node name="LifeLocator" type="Node2D" parent="."]
+
+[node name="Life1" type="Marker2D" parent="LifeLocator"]
+position = Vector2(40, 20)
+
+[node name="Life2" type="Marker2D" parent="LifeLocator"]
+position = Vector2(80, 30)
+
+[node name="Life3" type="Marker2D" parent="LifeLocator"]
+position = Vector2(240, 30)
+
+[node name="Life4" type="Marker2D" parent="LifeLocator"]
+position = Vector2(280, 20)
+
+[node name="LifeHolder" type="Node2D" parent="."]
+
+[node name="AnimationPlayer" type="Node" parent="."]
+script = ExtResource("3_3nmoj")
+
+[node name="WipeAnimation" type="AnimatedSprite2D" parent="AnimationPlayer"]
+position = Vector2(160, 90)
+sprite_frames = SubResource("SpriteFrames_slooa")
+animation = &"reveal"
+
+[node name="InfoHolder" type="Node2D" parent="."]
+
+[node name="InstructionLabel" type="Label" parent="."]
+visible = false
+z_index = 500
+offset_top = 40.0
+offset_right = 320.0
+offset_bottom = 63.0
+text = "DummyText"
+horizontal_alignment = 1
+vertical_alignment = 1

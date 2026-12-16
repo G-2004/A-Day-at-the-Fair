@@ -1,0 +1,99 @@
+[gd_scene load_steps=16 format=3 uid="uid://jicwwx0gruwt"]
+
+[ext_resource type="Script" uid="uid://da2c0s6l1n3u" path="res://Scripts/timer_bar.gd" id="1_vvogj"]
+[ext_resource type="Texture2D" uid="uid://bqklrmh4qjqs7" path="res://Traditional_Assets/animations/ticketTimer.png" id="2_5ajyq"]
+[ext_resource type="Script" uid="uid://dtu67cprgnr3x" path="res://Scenes/ticket_timer.gd" id="3_tmt5q"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tmt5q"]
+atlas = ExtResource("2_5ajyq")
+region = Rect2(0, 0, 302, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gov3c"]
+atlas = ExtResource("2_5ajyq")
+region = Rect2(302, 0, 302, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k8ww0"]
+atlas = ExtResource("2_5ajyq")
+region = Rect2(604, 0, 302, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ocr7q"]
+atlas = ExtResource("2_5ajyq")
+region = Rect2(906, 0, 302, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5446m"]
+atlas = ExtResource("2_5ajyq")
+region = Rect2(1208, 0, 302, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m0r5g"]
+atlas = ExtResource("2_5ajyq")
+region = Rect2(1510, 0, 302, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r675t"]
+atlas = ExtResource("2_5ajyq")
+region = Rect2(1812, 0, 302, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2qobm"]
+atlas = ExtResource("2_5ajyq")
+region = Rect2(2114, 0, 302, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1r0qk"]
+atlas = ExtResource("2_5ajyq")
+region = Rect2(2416, 0, 302, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ck6dl"]
+atlas = ExtResource("2_5ajyq")
+region = Rect2(2718, 0, 302, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p13dv"]
+atlas = ExtResource("2_5ajyq")
+region = Rect2(3020, 0, 302, 18)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_m8kn8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tmt5q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gov3c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k8ww0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ocr7q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5446m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m0r5g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r675t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2qobm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1r0qk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ck6dl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p13dv")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="TimerBar" type="Node2D"]
+z_index = 1000
+script = ExtResource("1_vvogj")
+
+[node name="TicketTimer" type="AnimatedSprite2D" parent="."]
+position = Vector2(151, 9)
+sprite_frames = SubResource("SpriteFrames_m8kn8")
+script = ExtResource("3_tmt5q")

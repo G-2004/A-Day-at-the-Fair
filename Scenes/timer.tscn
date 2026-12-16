@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://doshl10bp3ddm"]
+
+[ext_resource type="Script" uid="uid://h4w3x2vfida8" path="res://Scripts/timer.gd" id="1_pvhx5"]
+
+[node name="Timer" type="Node"]
+script = ExtResource("1_pvhx5")
