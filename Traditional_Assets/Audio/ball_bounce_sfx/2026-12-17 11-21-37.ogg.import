@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://demeswmor7uop"
+path="res://.godot/imported/2026-12-17 11-21-37.ogg-00cf9d840e01d432e6f2774bda7eda7f.oggvorbisstr"
+
+[deps]
+
+source_file="res://Traditional_Assets/Audio/ball_bounce_sfx/2026-12-17 11-21-37.ogg"
+dest_files=["res://.godot/imported/2026-12-17 11-21-37.ogg-00cf9d840e01d432e6f2774bda7eda7f.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

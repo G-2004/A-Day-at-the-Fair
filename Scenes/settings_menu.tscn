@@ -1,0 +1,260 @@
+[gd_scene format=3 uid="uid://jxpgp4762tam"]
+
+[ext_resource type="Script" uid="uid://cjfbuqm0thchw" path="res://Scenes/settings_menu.gd" id="1_8ef0u"]
+[ext_resource type="Texture2D" uid="uid://byuqbw8dx6plo" path="res://Traditional_Assets/images/buttons/back_button.png" id="2_7e6fq"]
+[ext_resource type="Script" uid="uid://5lbf5ooe8mi2" path="res://Scenes/back_button.gd" id="2_8ef0u"]
+[ext_resource type="Script" uid="uid://cbyon2ls7twmg" path="res://Scenes/master_audio_slider.gd" id="3_7y5a0"]
+[ext_resource type="Texture2D" uid="uid://nr00avovvlii" path="res://Traditional_Assets/images/buttons/back_button_active.png" id="3_xcxc4"]
+[ext_resource type="Script" uid="uid://dsp6b8yjxf3m5" path="res://Scenes/music_audio_slider.gd" id="4_3etfd"]
+[ext_resource type="Script" uid="uid://d1tvfv6jd1his" path="res://Scenes/sfx_audio_slider.gd" id="4_h2y1r"]
+[ext_resource type="Texture2D" uid="uid://qqqa5n41v5oo" path="res://Traditional_Assets/images/buttons/back_button_hover.png" id="4_jerjq"]
+[ext_resource type="Script" uid="uid://7nrpaftuxbgf" path="res://Scenes/stupid_sizing_savior.gd" id="5_hmele"]
+[ext_resource type="Texture2D" uid="uid://cc22uf1mhroip" path="res://Traditional_Assets/images/volume_sliders/music_volume_bar3.png" id="5_jjs6x"]
+[ext_resource type="Texture2D" uid="uid://dh6uieo3xqhnx" path="res://Traditional_Assets/images/volume_sliders/master_volume_bar2.png" id="5_rkth2"]
+[ext_resource type="Texture2D" uid="uid://cixu4sd0822ti" path="res://Traditional_Assets/images/volume_sliders/music_volume_bar1.png" id="6_fsgis"]
+[ext_resource type="Texture2D" uid="uid://u8oo1543fttx" path="res://Traditional_Assets/images/volume_sliders/music_volume_bar2.png" id="6_vv31b"]
+[ext_resource type="Texture2D" uid="uid://b0j4qjtuttn6m" path="res://Traditional_Assets/images/volume_sliders/master_volume_bar1.png" id="7_cdah7"]
+[ext_resource type="Texture2D" uid="uid://c8186nr5rr06p" path="res://Traditional_Assets/images/volume_sliders/master_volume_bar3.png" id="8_ssx55"]
+[ext_resource type="Script" uid="uid://ch1w0lh8o1dwu" path="res://Scenes/fill.gd" id="9_vv31b"]
+[ext_resource type="Texture2D" uid="uid://b5qt4s18nwbp3" path="res://Traditional_Assets/images/volume_sliders/indicator.png" id="12_jerjq"]
+[ext_resource type="Texture2D" uid="uid://cp724u2k4c4sm" path="res://Traditional_Assets/images/volume_sliders/sfx_volume_bar2.png" id="14_aun78"]
+[ext_resource type="Texture2D" uid="uid://quuioex5g6g" path="res://Traditional_Assets/images/volume_sliders/sfx_volume_bar1.png" id="15_7e6fq"]
+[ext_resource type="Texture2D" uid="uid://dvl8tcu3sxmur" path="res://Traditional_Assets/images/volume_sliders/sfx_volume_bar3.png" id="16_5aygq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jerjq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5aygq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xcxc4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hmele"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_n0ctm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rkth2"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cdah7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ssx55"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_aun78"]
+
+[node name="SettingsMenu" type="Control" unique_id=20755537]
+process_mode = 2
+z_index = 1000
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_8ef0u")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=588551999]
+z_index = 1000
+layout_mode = 0
+offset_left = 93.0
+offset_top = 43.0
+offset_right = 225.0
+offset_bottom = 123.0
+
+[node name="BackButton" type="TextureButton" parent="VBoxContainer" unique_id=1713886428]
+z_index = 1001
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("2_7e6fq")
+texture_pressed = ExtResource("3_xcxc4")
+texture_hover = ExtResource("4_jerjq")
+script = ExtResource("2_8ef0u")
+
+[node name="StupidSizingSavior" type="Control" parent="VBoxContainer" unique_id=1082430106]
+custom_minimum_size = Vector2(96, 24)
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("5_hmele")
+
+[node name="MasterAudioSlider" type="HSlider" parent="VBoxContainer/StupidSizingSavior" unique_id=1311697479]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.0
+offset_top = -22.5
+offset_right = 48.0
+offset_bottom = -6.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/center_grabber = 1
+theme_override_constants/grabber_offset = -4
+theme_override_icons/grabber = ExtResource("12_jerjq")
+theme_override_icons/grabber_highlight = ExtResource("12_jerjq")
+theme_override_icons/grabber_disabled = ExtResource("12_jerjq")
+theme_override_styles/slider = SubResource("StyleBoxEmpty_jerjq")
+theme_override_styles/grabber_area = SubResource("StyleBoxEmpty_5aygq")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxEmpty_xcxc4")
+value = 100.0
+script = ExtResource("3_7y5a0")
+
+[node name="FillClipper" type="Control" parent="VBoxContainer/StupidSizingSavior/MasterAudioSlider" unique_id=4023536]
+z_index = -5
+clip_contents = true
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -12.0
+offset_right = 96.0
+offset_bottom = 12.0
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Fill" type="TextureRect" parent="VBoxContainer/StupidSizingSavior/MasterAudioSlider/FillClipper" unique_id=140414141]
+clip_contents = true
+layout_mode = 1
+offset_left = -2.0
+offset_right = 98.0
+offset_bottom = 24.0
+mouse_filter = 2
+texture = ExtResource("5_rkth2")
+stretch_mode = 2
+script = ExtResource("9_vv31b")
+
+[node name="Highlight" type="Sprite2D" parent="VBoxContainer/StupidSizingSavior/MasterAudioSlider" unique_id=1359435046]
+z_index = -1
+position = Vector2(48, 8)
+texture = ExtResource("7_cdah7")
+
+[node name="Base" type="Sprite2D" parent="VBoxContainer/StupidSizingSavior/MasterAudioSlider" unique_id=974761161]
+z_index = -10
+position = Vector2(48, 8)
+texture = ExtResource("8_ssx55")
+
+[node name="MusicAudioSlider" type="HSlider" parent="VBoxContainer/StupidSizingSavior" unique_id=1827438412]
+z_index = 1000
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.0
+offset_top = -2.5
+offset_right = 48.0
+offset_bottom = 13.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/center_grabber = 1
+theme_override_constants/grabber_offset = -4
+theme_override_icons/grabber = ExtResource("12_jerjq")
+theme_override_icons/grabber_highlight = ExtResource("12_jerjq")
+theme_override_icons/grabber_disabled = ExtResource("12_jerjq")
+theme_override_styles/slider = SubResource("StyleBoxEmpty_hmele")
+theme_override_styles/grabber_area = SubResource("StyleBoxEmpty_n0ctm")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxEmpty_rkth2")
+value = 100.0
+script = ExtResource("4_3etfd")
+
+[node name="FillClipper" type="Control" parent="VBoxContainer/StupidSizingSavior/MusicAudioSlider" unique_id=1044707603]
+z_index = -5
+clip_contents = true
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -12.0
+offset_right = 96.0
+offset_bottom = 12.0
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Fill" type="TextureRect" parent="VBoxContainer/StupidSizingSavior/MusicAudioSlider/FillClipper" unique_id=351841254]
+clip_contents = true
+layout_mode = 1
+offset_left = -2.0
+offset_right = 98.0
+offset_bottom = 24.0
+mouse_filter = 2
+texture = ExtResource("6_vv31b")
+stretch_mode = 2
+script = ExtResource("9_vv31b")
+
+[node name="Highlight" type="Sprite2D" parent="VBoxContainer/StupidSizingSavior/MusicAudioSlider" unique_id=581852984]
+z_index = -1
+position = Vector2(48, 8)
+texture = ExtResource("6_fsgis")
+
+[node name="Base" type="Sprite2D" parent="VBoxContainer/StupidSizingSavior/MusicAudioSlider" unique_id=1970860222]
+z_index = -10
+position = Vector2(48, 8)
+texture = ExtResource("5_jjs6x")
+
+[node name="SfxAudioSlider" type="HSlider" parent="VBoxContainer/StupidSizingSavior" unique_id=1717457556]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.0
+offset_top = 17.5
+offset_right = 48.0
+offset_bottom = 33.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/center_grabber = 1
+theme_override_constants/grabber_offset = -4
+theme_override_icons/grabber = ExtResource("12_jerjq")
+theme_override_icons/grabber_highlight = ExtResource("12_jerjq")
+theme_override_icons/grabber_disabled = ExtResource("12_jerjq")
+theme_override_styles/slider = SubResource("StyleBoxEmpty_cdah7")
+theme_override_styles/grabber_area = SubResource("StyleBoxEmpty_ssx55")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxEmpty_aun78")
+value = 100.0
+script = ExtResource("4_h2y1r")
+
+[node name="FillClipper" type="Control" parent="VBoxContainer/StupidSizingSavior/SfxAudioSlider" unique_id=1118455708]
+z_index = -5
+clip_contents = true
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -12.0
+offset_right = 96.0
+offset_bottom = 12.0
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Fill" type="TextureRect" parent="VBoxContainer/StupidSizingSavior/SfxAudioSlider/FillClipper" unique_id=1422016556]
+clip_contents = true
+layout_mode = 1
+offset_left = -2.0
+offset_right = 98.0
+offset_bottom = 24.0
+mouse_filter = 2
+texture = ExtResource("14_aun78")
+stretch_mode = 2
+script = ExtResource("9_vv31b")
+
+[node name="Highlight" type="Sprite2D" parent="VBoxContainer/StupidSizingSavior/SfxAudioSlider" unique_id=1542702482]
+z_index = -1
+position = Vector2(48, 8)
+texture = ExtResource("15_7e6fq")
+
+[node name="Base" type="Sprite2D" parent="VBoxContainer/StupidSizingSavior/SfxAudioSlider" unique_id=1318783783]
+z_index = -10
+position = Vector2(48, 8)
+texture = ExtResource("16_5aygq")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1139740011]
+z_index = 950
+layout_mode = 0
+offset_left = -4.0
+offset_top = -2.0
+offset_right = 323.0
+offset_bottom = 183.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.78431374)
+
+[connection signal="value_changed" from="VBoxContainer/StupidSizingSavior/MasterAudioSlider" to="VBoxContainer/StupidSizingSavior/MasterAudioSlider" method="_on_value_changed"]
+[connection signal="value_changed" from="VBoxContainer/StupidSizingSavior/MusicAudioSlider" to="VBoxContainer/StupidSizingSavior/MusicAudioSlider" method="_on_value_changed"]
+[connection signal="value_changed" from="VBoxContainer/StupidSizingSavior/SfxAudioSlider" to="VBoxContainer/StupidSizingSavior/SfxAudioSlider" method="_on_value_changed"]
