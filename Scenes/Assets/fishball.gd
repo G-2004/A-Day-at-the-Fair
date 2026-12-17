@@ -25,6 +25,7 @@ func _process(delta: float) -> void:
 			move_distance =  bowl.position.x - position.x
 			throw_start_position = position
 			bounce_count += 1
+			AudioManager.play_pong_bounce()
 		elif throw_progress >= 1.0 && bounce_count >= 1:
 			throw_progress = 0.0
 			move_distance =  100 + position.x

@@ -1,8 +1,69 @@
-[gd_scene load_steps=2 format=3 uid="uid://ow8nk5r37xkw"]
+[gd_scene format=3 uid="uid://ow8nk5r37xkw"]
 
 [ext_resource type="Script" uid="uid://di162wes35s40" path="res://Scenes/Microgames/mg_wasd.gd" id="1_3k55r"]
+[ext_resource type="Texture2D" uid="uid://cdpbtejrdmple" path="res://Traditional_Assets/images/hammer_mg_bg.png" id="2_n5268"]
+[ext_resource type="Texture2D" uid="uid://dn2qh3gd40wlo" path="res://Traditional_Assets/images/sword_in_stone.png" id="3_xhp73"]
+[ext_resource type="Script" uid="uid://b5xa2qvfe54q0" path="res://Scenes/Microgames/sword_stone.gd" id="4_0ldig"]
 
-[node name="MG_WASD" type="Node2D"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_xhp73"]
+atlas = ExtResource("3_xhp73")
+region = Rect2(0, 0, 60, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ldig"]
+atlas = ExtResource("3_xhp73")
+region = Rect2(60, 0, 60, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_64ydg"]
+atlas = ExtResource("3_xhp73")
+region = Rect2(120, 0, 60, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6tkya"]
+atlas = ExtResource("3_xhp73")
+region = Rect2(180, 0, 60, 120)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0vxqy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xhp73")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0ldig")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_64ydg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6tkya")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_64ydg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6tkya")
+}],
+"loop": 1,
+"name": &"struggle",
+"speed": 5.0
+}]
+
+[node name="MG_WASD" type="Node2D" unique_id=584649186]
 script = ExtResource("1_3k55r")
 
-[node name="InputHolder" type="Node2D" parent="."]
+[node name="InputHolder" type="Node2D" parent="." unique_id=1429335835]
+
+[node name="background" type="Sprite2D" parent="." unique_id=1256532413]
+z_index = -10
+position = Vector2(160, 90)
+texture = ExtResource("2_n5268")
+
+[node name="SwordStone" type="AnimatedSprite2D" parent="." unique_id=1084177167]
+position = Vector2(165, 125)
+sprite_frames = SubResource("SpriteFrames_0vxqy")
+animation = &"struggle"
+script = ExtResource("4_0ldig")

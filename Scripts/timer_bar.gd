@@ -2,6 +2,7 @@ extends Node2D #TimerBar
 
 @onready var timer = $"../Timer" #logic (sibling)
 @onready var ticket_timer = $TicketTimer #animation (child)
+@onready var saved_frame = 10
 
 func _ready():
 	timer.time_changed.connect(calculate_frame)
@@ -14,3 +15,11 @@ func calculate_frame(time_left):
 		ticket_timer.frame = 10
 		return
 	ticket_timer.frame = frame
+	check_frame_change(frame)
+
+func check_frame_change(frame):
+	if saved_frame == frame:
+		return
+	elif frame != 10:
+		AudioManager.play_paper_rip()
+		saved_frame = frame

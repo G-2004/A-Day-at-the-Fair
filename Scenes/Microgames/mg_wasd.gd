@@ -8,6 +8,7 @@ var finished := false
 
 var input_array_needed := []
 var input_array := []
+var arrows = []
 var input_number = 0
 var check = false
 var start_x = 160
@@ -38,6 +39,8 @@ func _ready() -> void:
 		sprite.rotation = input_array_needed[i] * deg_to_rad(-90)
 		add_child(arrow)
 		arrow.z_index = 110
+		arrows.append(arrow)
+	arrows[0].position.y -= 10
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey && !finished:
@@ -73,8 +76,13 @@ func _input(event: InputEvent) -> void:
 		else:
 			clear_input()
 			
+		arrows[input_number - 1].position.y = 50
+		if input_number < arrows.size():
+			arrows[input_number].position.y -= 10
+			
 		for i in range(input_array.size()):
 			var arrow = arrow_scene.instantiate()
+			arrow.get_node("Sprite2D").texture = preload("res://Traditional_Assets/images/arrow_2.png")
 			arrow.position.x = start_x + i * spacing
 			arrow.position.y = 90 #CHANGE this
 			var sprite = arrow.get_node("Sprite2D")

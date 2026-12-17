@@ -1,7 +1,8 @@
-[gd_scene load_steps=14 format=3 uid="uid://dndy7g1dvid56"]
+[gd_scene load_steps=16 format=3 uid="uid://dndy7g1dvid56"]
 
 [ext_resource type="Script" uid="uid://c8tjcqw642tph" path="res://title.gd" id="1_ce3w2"]
 [ext_resource type="Script" uid="uid://bn6wcs1p78yvq" path="res://Scenes/main_menu.gd" id="1_n45e2"]
+[ext_resource type="Script" uid="uid://dlv8qkjqd6s5y" path="res://Scenes/main_menu_button_container.gd" id="2_8dnnj"]
 [ext_resource type="Script" uid="uid://bw1f6wunlgr0y" path="res://play_button.gd" id="2_n45e2"]
 [ext_resource type="Texture2D" uid="uid://dcll0kudx3ntw" path="res://Traditional_Assets/images/play.png" id="3_cp0ys"]
 [ext_resource type="Script" uid="uid://cei5yljgv3wwc" path="res://timeline_button.gd" id="3_opfnp"]
@@ -12,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://cnx1vohvqpvy2" path="res://Traditional_Assets/images/quit.png" id="9_vr1f0"]
 [ext_resource type="Texture2D" uid="uid://cpw17853p8uh0" path="res://Traditional_Assets/images/quit_hover.png" id="10_t1dhk"]
 [ext_resource type="Texture2D" uid="uid://ch76guhbf7gg5" path="res://Traditional_Assets/images/timeline.png" id="11_5egv6"]
+[ext_resource type="Script" uid="uid://dn8huc1nmxjo6" path="res://Scenes/settings_button.gd" id="11_vtepg"]
 [ext_resource type="Texture2D" uid="uid://progugpdbod2" path="res://Traditional_Assets/images/timeline_hover.png" id="12_vtepg"]
 
 [node name="MainMenu" type="Control"]
@@ -40,6 +42,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 0
 alignment = 1
+script = ExtResource("2_8dnnj")
 
 [node name="Title" type="Label" parent="VBoxContainer"]
 layout_mode = 2
@@ -68,6 +71,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 texture_normal = ExtResource("6_yhxw7")
 texture_hover = ExtResource("7_trj04")
+script = ExtResource("11_vtepg")
 
 [node name="QuitButton" type="TextureButton" parent="VBoxContainer"]
 layout_mode = 2
@@ -79,4 +83,5 @@ script = ExtResource("4_cp0ys")
 
 [connection signal="pressed" from="VBoxContainer/PlayButton" to="VBoxContainer/PlayButton" method="_on_pressed"]
 [connection signal="pressed" from="VBoxContainer/TimelineButton" to="VBoxContainer/TimelineButton" method="_on_pressed"]
+[connection signal="pressed" from="VBoxContainer/SettingsButton" to="VBoxContainer/SettingsButton" method="_on_pressed"]
 [connection signal="pressed" from="VBoxContainer/QuitButton" to="VBoxContainer/QuitButton" method="_on_pressed"]

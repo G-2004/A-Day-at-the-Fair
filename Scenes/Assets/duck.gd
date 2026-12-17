@@ -16,6 +16,7 @@ func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			duck_shot.emit()
+			AudioManager.play_duck_quack_01()
 			queue_free()
 
 func _process(delta):

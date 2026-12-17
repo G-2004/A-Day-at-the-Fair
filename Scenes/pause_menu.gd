@@ -10,3 +10,6 @@ func _input(event):
 			# If I've brained this correctly this stops the newly resumed game from also reading the escape key press...
 			# ...which would pause the game again. Meaning basically nothing happened without it.
 			get_viewport().set_input_as_handled()
+			
+func resume_game():
+	get_parent().resume_game()

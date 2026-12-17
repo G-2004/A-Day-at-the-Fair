@@ -1,16 +1,16 @@
-[gd_scene load_steps=4 format=3 uid="uid://dtec68vvb6p"]
+[gd_scene format=3 uid="uid://dtec68vvb6p"]
 
 [ext_resource type="PackedScene" uid="uid://8cpi0dfxgt0d" path="res://Scenes/Assets/car.tscn" id="1_jksmt"]
 [ext_resource type="Script" uid="uid://ch1mtgn4ct6ov" path="res://Scenes/Microgames/mg_bumper_cars.gd" id="1_t28px"]
 [ext_resource type="Texture2D" uid="uid://dsocvl2240f8o" path="res://Traditional_Assets/images/bumper_car_mg_bg.png" id="3_s521v"]
 
-[node name="MG_Bumper_Cars" type="Node2D"]
+[node name="MG_Bumper_Cars" type="Node2D" unique_id=1739571626]
 script = ExtResource("1_t28px")
 
-[node name="car" parent="." instance=ExtResource("1_jksmt")]
+[node name="car" parent="." unique_id=1267591669 instance=ExtResource("1_jksmt")]
 position = Vector2(161, 88)
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2092654807]
 z_index = -100
 position = Vector2(160, 90)
 texture = ExtResource("3_s521v")

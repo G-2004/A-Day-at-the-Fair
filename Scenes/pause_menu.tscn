@@ -1,27 +1,43 @@
-[gd_scene load_steps=6 format=3 uid="uid://c54r4bo7s5fqd"]
+[gd_scene format=3 uid="uid://c54r4bo7s5fqd"]
 
 [ext_resource type="Script" uid="uid://cip8ru4bl7u6x" path="res://Scenes/pause_menu.gd" id="1_1och7"]
 [ext_resource type="Script" uid="uid://jcyl21s73i2e" path="res://quit_button.gd" id="1_k0w1u"]
 [ext_resource type="Script" uid="uid://bgqij2l1m1xnx" path="res://Scenes/resume.gd" id="2_1och7"]
 [ext_resource type="Texture2D" uid="uid://cnx1vohvqpvy2" path="res://Traditional_Assets/images/quit.png" id="2_vmyb1"]
 [ext_resource type="Texture2D" uid="uid://cpw17853p8uh0" path="res://Traditional_Assets/images/quit_hover.png" id="3_myy0f"]
+[ext_resource type="Texture2D" uid="uid://6tcplltmqhg3" path="res://Traditional_Assets/images/settings.png" id="6_u8tnp"]
+[ext_resource type="Texture2D" uid="uid://bhehyhccacqmo" path="res://Traditional_Assets/images/settings_hover.png" id="7_stj27"]
+[ext_resource type="Script" uid="uid://dn8huc1nmxjo6" path="res://Scenes/settings_button.gd" id="8_ix48p"]
 
-[node name="PauseMenu" type="Control"]
+[node name="PauseMenu" type="Control" unique_id=507461183]
 process_mode = 2
 z_index = 1000
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_1och7")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1240483148]
 z_index = 1000
 layout_mode = 0
-offset_left = 93.0
-offset_top = 43.0
-offset_right = 225.0
-offset_bottom = 123.0
+offset_top = 27.0
+offset_right = 320.0
+offset_bottom = 187.0
 
-[node name="QuitButton" type="TextureButton" parent="VBoxContainer"]
+[node name="Resume" type="Button" parent="VBoxContainer" unique_id=1079293369]
+z_index = 1001
+layout_mode = 2
+text = "Resume"
+script = ExtResource("2_1och7")
+
+[node name="SettingsButton" type="TextureButton" parent="VBoxContainer" unique_id=1738245342]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("6_u8tnp")
+texture_hover = ExtResource("7_stj27")
+script = ExtResource("8_ix48p")
+
+[node name="QuitButton" type="TextureButton" parent="VBoxContainer" unique_id=981886007]
 z_index = 1001
 layout_mode = 2
 size_flags_horizontal = 4
@@ -30,13 +46,7 @@ texture_normal = ExtResource("2_vmyb1")
 texture_hover = ExtResource("3_myy0f")
 script = ExtResource("1_k0w1u")
 
-[node name="Resume" type="Button" parent="VBoxContainer"]
-z_index = 1001
-layout_mode = 2
-text = "Resume"
-script = ExtResource("2_1och7")
-
-[node name="ColorRect" type="ColorRect" parent="."]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1858852743]
 z_index = 950
 layout_mode = 0
 offset_left = -4.0
@@ -46,4 +56,5 @@ offset_bottom = 183.0
 mouse_filter = 2
 color = Color(0, 0, 0, 0.501961)
 
+[connection signal="pressed" from="VBoxContainer/SettingsButton" to="VBoxContainer/SettingsButton" method="_on_pressed"]
 [connection signal="pressed" from="VBoxContainer/QuitButton" to="VBoxContainer/QuitButton" method="_on_pressed"]

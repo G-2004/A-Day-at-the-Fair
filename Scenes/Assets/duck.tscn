@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://dacnw1mkj47x7"]
+[gd_scene format=3 uid="uid://dacnw1mkj47x7"]
 
 [ext_resource type="Texture2D" uid="uid://2q1xsreast42" path="res://targetDuck.png" id="1_r8k62"]
 [ext_resource type="Script" uid="uid://8qfnwx8gudhe" path="res://Scenes/Assets/duck.gd" id="1_v1dtq"]
@@ -6,14 +6,14 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tvw4f"]
 size = Vector2(45, 28)
 
-[node name="Duck" type="Area2D"]
+[node name="Duck" type="Area2D" unique_id=1334415853]
 texture_filter = 1
 script = ExtResource("1_v1dtq")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=641396715]
 texture = ExtResource("1_r8k62")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=383900206]
 position = Vector2(-0.5, -5)
 shape = SubResource("RectangleShape2D_tvw4f")
 

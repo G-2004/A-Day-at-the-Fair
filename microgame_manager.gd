@@ -10,6 +10,7 @@ var duck_shoot_mg = preload("res://Scenes/Microgames/mg_duck_shoot.tscn")
 var balloon_pop_mg = preload("res://Scenes/Microgames/mg_balloon_pop.tscn")
 var ferris_mg = preload("res://Scenes/Microgames/mg_ferris.tscn")
 var pause_menu_scene = preload("res://Scenes/pause_menu.tscn")
+var settings_menu_scene = preload("res://Scenes/settings_menu.tscn")
 var paused := false
 var pause_menu
 var transition_running := false
@@ -135,10 +136,14 @@ func clear_game():
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey:
 		if event.pressed and event.keycode == KEY_ESCAPE && !paused:
-			pause_game()
+			pause_game("esc")
+		if event.pressed and event.keycode == KEY_M && !paused:
+			#m for mute ... unused really
+			pause_game("m")
+		
 
 
-func pause_game():
+func pause_game(reason):
 	if paused:
 		return
 	#print("PAUSING")
@@ -165,3 +170,12 @@ func resume_game():
 	if pause_menu:
 		pause_menu.queue_free()
 		pause_menu = null
+
+func return_from_submenu():
+	for menu in get_children():
+		if menu.name == "SettingsMenu":
+			menu.queue_free()
+			
+	if pause_menu:
+		pause_menu.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
+		pause_menu.visible = true

@@ -1,30 +1,138 @@
-[gd_scene load_steps=8 format=3 uid="uid://c430ju8dfjq04"]
+[gd_scene format=3 uid="uid://c430ju8dfjq04"]
 
 [ext_resource type="Script" uid="uid://c10tmjjv42dvg" path="res://Scenes/audio_manager.gd" id="1_4tj6f"]
 [ext_resource type="AudioStream" uid="uid://k7vs7vxr44lf" path="res://Traditional_Assets/Audio/sfx_rubber_pop.mp3" id="1_sm2tf"]
+[ext_resource type="AudioStream" uid="uid://ckoroxnjmre8g" path="res://Traditional_Assets/Audio/music/get_low.mp3" id="2_7oln7"]
 [ext_resource type="AudioStream" uid="uid://blcs7e71fnilw" path="res://Traditional_Assets/Audio/Coin_Pickup/coin_pickup_01.ogg" id="3_hhwve"]
 [ext_resource type="AudioStream" uid="uid://dmmtxid2cq616" path="res://Traditional_Assets/Audio/Coin_Pickup/coin_pickup_02.ogg" id="4_qixve"]
 [ext_resource type="AudioStream" uid="uid://b5oyaj8gdxx2j" path="res://Traditional_Assets/Audio/Coin_Pickup/coin_pickup_03.ogg" id="5_0hehx"]
 [ext_resource type="AudioStream" uid="uid://di3g5syg5d1gl" path="res://Traditional_Assets/Audio/sfx_mg_victory.mp3" id="6_mjqhu"]
 [ext_resource type="AudioStream" uid="uid://n8r78sk7ptt4" path="res://Traditional_Assets/Audio/sfx_mg_loss.mp3" id="7_5kf6k"]
+[ext_resource type="AudioStream" uid="uid://dbyu3qic1gl1b" path="res://Traditional_Assets/Audio/ball_bounce_sfx/pong_bounce_01.ogg" id="8_tnn7g"]
+[ext_resource type="AudioStream" uid="uid://crommytcj4op2" path="res://Traditional_Assets/Audio/ball_bounce_sfx/pong_bounce_02.ogg" id="9_jmilc"]
+[ext_resource type="AudioStream" uid="uid://b1tucgt7nd3ts" path="res://Traditional_Assets/Audio/ball_bounce_sfx/pong_bounce_03.ogg" id="10_5nrbi"]
+[ext_resource type="AudioStream" uid="uid://d4dqsf60bj86x" path="res://Traditional_Assets/Audio/quack_sfx/quack_01.ogg" id="11_tesok"]
+[ext_resource type="AudioStream" uid="uid://biuc7twas5pw" path="res://Traditional_Assets/Audio/quack_sfx/quack_02.ogg" id="12_s7ae5"]
+[ext_resource type="AudioStream" uid="uid://i12i6jseglqw" path="res://Traditional_Assets/Audio/quack_sfx/quack_03.ogg" id="13_w4e61"]
+[ext_resource type="AudioStream" uid="uid://dwmn1gwmxtm6j" path="res://Traditional_Assets/Audio/quack_sfx/quack_04.ogg" id="14_uebr4"]
+[ext_resource type="AudioStream" uid="uid://cg0infuu5ohkq" path="res://Traditional_Assets/Audio/quack_sfx/quack_05.ogg" id="15_ype7x"]
+[ext_resource type="AudioStream" uid="uid://db0tpacivp65l" path="res://Traditional_Assets/Audio/quack_sfx/quack_06.ogg" id="16_7oln7"]
+[ext_resource type="AudioStream" uid="uid://ceblky2tefmxo" path="res://Traditional_Assets/Audio/quack_sfx/quack_07.ogg" id="17_3rm37"]
+[ext_resource type="AudioStream" uid="uid://ecpl4fysod0u" path="res://Traditional_Assets/Audio/quack_sfx/quack_08.ogg" id="18_ufe2k"]
+[ext_resource type="AudioStream" uid="uid://djd81d2ttu2r0" path="res://Traditional_Assets/Audio/paper_rip_sfx/paper_rip_01.ogg" id="19_uebr4"]
+[ext_resource type="AudioStream" uid="uid://dnjkrpui3gksb" path="res://Traditional_Assets/Audio/paper_rip_sfx/paper_rip_02.ogg" id="20_ype7x"]
+[ext_resource type="AudioStream" uid="uid://blvejnl2751jn" path="res://Traditional_Assets/Audio/paper_rip_sfx/paper_rip_03.ogg" id="21_7oln7"]
+[ext_resource type="AudioStream" uid="uid://3klhfltnhoon" path="res://Traditional_Assets/Audio/engine_01.ogg" id="22_ype7x"]
 
-[node name="AudioManager" type="Node"]
+[node name="AudioManager" type="Node" unique_id=124408014]
+process_mode = 3
 script = ExtResource("1_4tj6f")
 
-[node name="Pop_sfx" type="AudioStreamPlayer" parent="."]
+[node name="GetLow_msc" type="AudioStreamPlayer" parent="." unique_id=1133150495]
+stream = ExtResource("2_7oln7")
+bus = &"Music"
+
+[node name="Pop_sfx" type="AudioStreamPlayer" parent="." unique_id=2067340731]
+process_mode = 1
 stream = ExtResource("1_sm2tf")
+bus = &"SFX"
 
-[node name="CoinPickup01_sfx" type="AudioStreamPlayer" parent="."]
+[node name="CoinPickup01_sfx" type="AudioStreamPlayer" parent="." unique_id=4211229]
+process_mode = 1
 stream = ExtResource("3_hhwve")
+bus = &"SFX"
 
-[node name="CoinPickup02_sfx" type="AudioStreamPlayer" parent="."]
+[node name="CoinPickup02_sfx" type="AudioStreamPlayer" parent="." unique_id=1936617565]
+process_mode = 1
 stream = ExtResource("4_qixve")
+bus = &"SFX"
 
-[node name="CoinPickup03_sfx" type="AudioStreamPlayer" parent="."]
+[node name="CoinPickup03_sfx" type="AudioStreamPlayer" parent="." unique_id=866900218]
+process_mode = 1
 stream = ExtResource("5_0hehx")
+bus = &"SFX"
 
-[node name="MGWin_sfx" type="AudioStreamPlayer" parent="."]
+[node name="MGWin_sfx" type="AudioStreamPlayer" parent="." unique_id=377291757]
+process_mode = 1
 stream = ExtResource("6_mjqhu")
+bus = &"SFX"
 
-[node name="MGLoss_sfx" type="AudioStreamPlayer" parent="."]
+[node name="MGLoss_sfx" type="AudioStreamPlayer" parent="." unique_id=605172337]
+process_mode = 1
 stream = ExtResource("7_5kf6k")
+bus = &"SFX"
+
+[node name="PongBounce01_sfx" type="AudioStreamPlayer" parent="." unique_id=1267226475]
+process_mode = 1
+stream = ExtResource("8_tnn7g")
+bus = &"SFX"
+
+[node name="PongBounce02_sfx" type="AudioStreamPlayer" parent="." unique_id=1466696581]
+process_mode = 1
+stream = ExtResource("9_jmilc")
+bus = &"SFX"
+
+[node name="PongBounce03_sfx" type="AudioStreamPlayer" parent="." unique_id=651421029]
+process_mode = 1
+stream = ExtResource("10_5nrbi")
+bus = &"SFX"
+
+[node name="DuckQuack01_sfx" type="AudioStreamPlayer" parent="." unique_id=1283140429]
+process_mode = 1
+stream = ExtResource("11_tesok")
+bus = &"SFX"
+
+[node name="DuckQuack02_sfx" type="AudioStreamPlayer" parent="." unique_id=502115245]
+process_mode = 1
+stream = ExtResource("12_s7ae5")
+bus = &"SFX"
+
+[node name="DuckQuack03_sfx" type="AudioStreamPlayer" parent="." unique_id=493157368]
+process_mode = 1
+stream = ExtResource("13_w4e61")
+bus = &"SFX"
+
+[node name="DuckQuack04_sfx" type="AudioStreamPlayer" parent="." unique_id=1106443266]
+process_mode = 1
+stream = ExtResource("14_uebr4")
+bus = &"SFX"
+
+[node name="DuckQuack05_sfx" type="AudioStreamPlayer" parent="." unique_id=1322249664]
+process_mode = 1
+stream = ExtResource("15_ype7x")
+bus = &"SFX"
+
+[node name="DuckQuack06_sfx" type="AudioStreamPlayer" parent="." unique_id=828654437]
+process_mode = 1
+stream = ExtResource("16_7oln7")
+bus = &"SFX"
+
+[node name="DuckQuack07_sfx" type="AudioStreamPlayer" parent="." unique_id=1381056959]
+process_mode = 1
+stream = ExtResource("17_3rm37")
+bus = &"SFX"
+
+[node name="DuckQuack08_sfx" type="AudioStreamPlayer" parent="." unique_id=1662603721]
+process_mode = 1
+stream = ExtResource("18_ufe2k")
+bus = &"SFX"
+
+[node name="PaperRip01_sfx" type="AudioStreamPlayer" parent="." unique_id=1226987244]
+process_mode = 1
+stream = ExtResource("19_uebr4")
+bus = &"SFX"
+
+[node name="PaperRip02_sfx" type="AudioStreamPlayer" parent="." unique_id=1649444616]
+process_mode = 1
+stream = ExtResource("20_ype7x")
+bus = &"SFX"
+
+[node name="PaperRip03_sfx" type="AudioStreamPlayer" parent="." unique_id=1518625289]
+process_mode = 1
+stream = ExtResource("21_7oln7")
+bus = &"SFX"
+
+[node name="Engine01_sfx" type="AudioStreamPlayer" parent="." unique_id=40363431]
+process_mode = 1
+stream = ExtResource("22_ype7x")
+bus = &"SFX"

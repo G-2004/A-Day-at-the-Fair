@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://ccg67ji0hcenj"]
+[gd_scene format=3 uid="uid://ccg67ji0hcenj"]
 
 [ext_resource type="Script" uid="uid://dd600eckru45q" path="res://Scenes/Microgames/mg_fish_bowls.gd" id="1_f8sho"]
 [ext_resource type="PackedScene" uid="uid://duxjti5nma7wc" path="res://Scenes/Assets/fishbowl.tscn" id="2_ae3i8"]
@@ -7,22 +7,22 @@
 [ext_resource type="Texture2D" uid="uid://r41vinli3swu" path="res://Traditional_Assets/images/fishball_mg_bg.png" id="4_og0ay"]
 [ext_resource type="Texture2D" uid="uid://dqjhd06jlpjw2" path="res://Traditional_Assets/images/pole_fg.png" id="6_00iaw"]
 
-[node name="MG_Fish_Bowls" type="Node2D"]
+[node name="MG_Fish_Bowls" type="Node2D" unique_id=125958889]
 script = ExtResource("1_f8sho")
 
-[node name="Fishbowl" parent="." instance=ExtResource("2_ae3i8")]
+[node name="Fishbowl" parent="." unique_id=663571067 instance=ExtResource("2_ae3i8")]
 position = Vector2(274, 87)
 script = ExtResource("3_t3i5n")
 
-[node name="Fishball" parent="." instance=ExtResource("3_p4k3j")]
+[node name="Fishball" parent="." unique_id=130072796 instance=ExtResource("3_p4k3j")]
 position = Vector2(34, 81)
 
-[node name="background" type="Sprite2D" parent="."]
+[node name="background" type="Sprite2D" parent="." unique_id=247236206]
 z_index = -10
 position = Vector2(160, 90)
 texture = ExtResource("4_og0ay")
 
-[node name="foreground" type="Sprite2D" parent="."]
+[node name="foreground" type="Sprite2D" parent="." unique_id=163188141]
 z_index = 10
 position = Vector2(187.5, 90)
 texture = ExtResource("6_00iaw")
