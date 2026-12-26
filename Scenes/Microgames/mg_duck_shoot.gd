@@ -9,7 +9,7 @@ extends Node2D
 
 signal microgame_finished(success)
 var controls = [2]
-var instruction_text = "Shoot"
+var instruction_text = "SHOOT"
 var finished := false
 
 func _ready():
@@ -27,6 +27,7 @@ func _ready():
 	var target_slot = randi_range(0, duck_spawnpoints.size() - 1)
 	var target_pos = duck_spawnpoints.pop_at(target_slot)
 	target.position = target_pos.position
+	
 	#target.inverted_movement = true
 	target.inverted_movement = target_slot != 1 #Should invert movement when not middle row (check Spawnpoints node ordering)
 	match target_slot:
@@ -35,12 +36,18 @@ func _ready():
 		2: target.z_index = 55
 	target.duck_shot.connect(_on_duck_duck_shot)
 	add_child(target)
+	#hides excess duck sprite
+	var cutoff_position = target_pos.get_global_transform_with_canvas().origin.y + 30
+	target.set_cutoff(cutoff_position)
 		
 func _process(delta: float) -> void:
 	pass
-	#if !finished:
-		#finished = true
-		#microgame_finished.emit(false)
+	
+func victory_animation(success):
+	var sprite = Sprite2D.new()
+	sprite.texture = preload("res://Traditional_Assets/images/cutscenes/new_stuffie.png")
+	sprite.position = Vector2(160, 90)
+	add_child(sprite)
 	
 func game_over():
 	if !finished:

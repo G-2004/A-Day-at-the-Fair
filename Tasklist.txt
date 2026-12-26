@@ -1,0 +1,9 @@
+Add right and down animations for wasd minigame
+Make more sounds.
+Make music speed up without gaining pitch
+Add microgame testing mode
+Make endscreens for each microgame
+Make timeline button do something
+Add goal/player indicators for first instance of microgame.
+Ball dart and bullet spawn effects on click for respective microgames.
+Bumpercars should move and be blown offscreen before despawning.

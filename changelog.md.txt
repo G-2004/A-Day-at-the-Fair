@@ -1,5 +1,8 @@
 ...
 
+SOMETHING IS BROKEN!
+I COMPLETED A MICROGAME AND WON BUT ALSO LOST. FIND AND FIX!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
 Godot made me make this a txt for some reason. Now should you download just this changelog you may remove .txt to turn it into a .md file depending on how you like to view text documents.
 FREQUENTLY NEEDED NOTES:
 	microgame scenes take up a 320 x 180 px screen size

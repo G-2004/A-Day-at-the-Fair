@@ -11,15 +11,20 @@ var balloon_pop_mg = preload("res://Scenes/Microgames/mg_balloon_pop.tscn")
 var ferris_mg = preload("res://Scenes/Microgames/mg_ferris.tscn")
 var pause_menu_scene = preload("res://Scenes/pause_menu.tscn")
 var settings_menu_scene = preload("res://Scenes/settings_menu.tscn")
+var results_screen_scene = preload("res://Scenes/results_screen.tscn")
 var paused := false
+var game_ended := false
 var pause_menu
 var transition_running := false
 var lives = 4
 var score = 0
 var speed := 1.0
+var music_pitch := 1.0
+var max_pitch := 2.0
 var fresh_array = false
 var current_microgame
 var prior_game
+var microgame_resolving := false
 var microgames = [
 	preload("res://Scenes/Microgames/mg_duck_shoot.tscn"), # 0 duck shoot
 	preload("res://Scenes/Microgames/mg_balloon_pop.tscn"), # 1 balloon pop
@@ -35,12 +40,15 @@ var microgames = [
 var unplayed_games = []
 
 func _ready():
+	Input.mouse_mode = Input.MOUSE_MODE_CONFINED_HIDDEN
 	timer.timer_finished.connect(_on_timer_finished)
 	transition_manager.screen_covered.connect(clear_game)
 	transition_manager.prepare_game.connect(prepare_microgame)
 	transition_manager.transition_ending.connect(start_microgame)
 	score = 1 #Fix later so it can be 0 instead
 	lives = 4
+	
+	#test_microgame(0) MAKE THIS BEFORE ADDING MORE MICROGAMES!
 	prepare_microgame()
 	start_microgame()
 
@@ -72,6 +80,8 @@ func prepare_microgame():
 	
 	#create/prepare the microgame
 	var chosen_microgame = unplayed_games[microgame_index]
+	#TESTING VER:
+	#microgame_index = 0
 	current_microgame = unplayed_games[microgame_index].instantiate()
 	unplayed_games.remove_at(microgame_index)
 	
@@ -83,8 +93,22 @@ func prepare_microgame():
 func _on_microgame_finished(success):
 	
 	# prevent fail and success from trying to fire at the same time
-	if current_microgame == null:
+	if current_microgame == null || microgame_resolving:
 		return
+	microgame_resolving = true
+	if current_microgame.has_method("victory_animation"):
+		current_microgame.victory_animation(success)
+	#wait_time takes the smaller value
+	
+	#MUST CHANGE SO TIMER PAUSES WHEN PAUSED FIX THIS
+	if success:
+		var wait_time = minf(3.0, timer.time_left)
+		if wait_time > 0:
+			await get_tree().create_timer(wait_time, false).timeout
+	else :#UNTESTED FOR BUGS
+		var wait_time = 1.0
+		if wait_time > 0:
+			await get_tree().create_timer(wait_time, false).timeout
 		
 	timer.stop() #make sure the timer can't fire after completion and take a life before loading next microgame.
 	
@@ -92,36 +116,56 @@ func _on_microgame_finished(success):
 		AudioManager.play_mg_win()
 	else:
 		lives -= 1
-		AudioManager.play_mg_loss()
+		if lives > 0:
+			AudioManager.play_mg_loss()
 	
 	#wait for existing transitions to end
 	while transition_running == true:
 		await get_tree().process_frame
 		
+	microgame_resolving = false
+	
 	await play_transition()
 	speed += 0.05
+	music_pitch += 0.01
+	if music_pitch > max_pitch:
+		music_pitch = max_pitch
+	AudioManager.set_pitch_msc(music_pitch)
 
+#Microgame that was won can be lost at the same time. ISSUE!!!!!!!!! FIX BELOW if not fixed...
 func _on_timer_finished():
+	if microgame_resolving:
+		return
 	if current_microgame.has_method("end_game"):
 		current_microgame.end_game()
+	#SHOULD HAVE FIXED BUG
+	if  current_microgame.finished == true:
+		return
+	if  current_microgame.finished == false:
+		current_microgame.finished = true
 	_on_microgame_finished(false)
 	
 func play_transition():
 	transition_running = true
-	print(transition_running)
 	await transition_manager.transition(lives, score)
 	transition_running = false
-	print(transition_running)
 	
 
 func game_over():
+	music_pitch = 1.0
+	AudioManager.set_pitch_msc(music_pitch)
+	game_ended = true
 	timer.stop()
 	if current_microgame:
 		current_microgame.queue_free()
 		current_microgame = null
-		
-	print("GAME OVER")
-	get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
+	var results = results_screen_scene.instantiate()
+	add_child(results)
+	results.display_score(score)
+	CursorManager.set_paused(true)
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+	get_tree().paused = true
+	
 	
 func clear_game():
 	current_microgame.queue_free()
@@ -144,11 +188,10 @@ func _input(event: InputEvent) -> void:
 
 
 func pause_game(reason):
+	if game_ended:
+		return
 	if paused:
 		return
-	#print("PAUSING")
-	#print("Transition frame before pause: ", $Transition/AnimationPlayer/WipeAnimation.frame)
-	#print("Transition animation: ", $Transition/AnimationPlayer/WipeAnimation.animation)
 	paused = true
 	
 	pause_menu = pause_menu_scene.instantiate()
@@ -156,7 +199,7 @@ func pause_game(reason):
 	
 	get_tree().paused = true
 	CursorManager.set_paused(true)
-	#print("Transition frame after pause: ", $Transition/AnimationPlayer/WipeAnimation.frame)
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 
 
 func resume_game():
@@ -166,6 +209,7 @@ func resume_game():
 	paused = false
 	get_tree().paused = false
 	CursorManager.set_paused(false)
+	Input.mouse_mode = Input.MOUSE_MODE_CONFINED_HIDDEN
 	
 	if pause_menu:
 		pause_menu.queue_free()

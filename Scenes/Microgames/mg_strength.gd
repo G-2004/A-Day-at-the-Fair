@@ -8,7 +8,7 @@ var finished := false
 var strength_input := 0.0
 var sweet_spot := 50.0
 var controls = [1]
-var instruction_text = "Strike"
+var instruction_text = "STRIKE"
 var max_width := 320.0
 var max_height := 180
 var strength_increments := 0
@@ -46,8 +46,15 @@ func _process(delta: float) -> void:
 			microgame_finished.emit(true)
 		$Hammer.slam_hammer()
 		finished = true
-		print(strength_input)
+		if strength_input < lower_bound || strength_input > upper_bound:
+			game_over()
 
 func game_over():
 	finished = true
 	microgame_finished.emit(false)
+
+func victory_animation(success):
+	var sprite = Sprite2D.new()
+	sprite.texture = preload("res://Traditional_Assets/images/cutscenes/new_stuffie.png")
+	sprite.position = Vector2(160, 90)
+	add_child(sprite)

@@ -31,7 +31,8 @@ var car_positions = [
 var total_cars := 0
 var cars_hit := 0
 var controls = [2]
-var instruction_text = "Bump"
+var instruction_text = "BUMP"
+var finished = false
 
 func _ready() -> void:
 	CursorManager.set_cursor("pointer")
@@ -51,8 +52,17 @@ func _ready() -> void:
 
 func _on_car_hit():
 	cars_hit += 1
-	if cars_hit >= total_cars:
+	if cars_hit >= total_cars && !finished:
+		finished = true
 		microgame_finished.emit(true)
 
+func victory_animation(success):
+	var sprite = Sprite2D.new()
+	sprite.texture = preload("res://Traditional_Assets/images/cutscenes/new_stuffie.png")
+	sprite.position = Vector2(160, 90)
+	add_child(sprite)
+	
 func game_over():
-	microgame_finished.emit(false)
+	if !finished:
+		finished = true
+		microgame_finished.emit(false)

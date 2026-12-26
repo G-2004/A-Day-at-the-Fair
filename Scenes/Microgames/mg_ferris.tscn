@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://bd02dn0k6t2wv"]
+[gd_scene format=3 uid="uid://bd02dn0k6t2wv"]
 
 [ext_resource type="PackedScene" uid="uid://bet1td0ie8k3u" path="res://ferris_wheel.tscn" id="1_t25qc"]
 [ext_resource type="Script" uid="uid://lqtdwr6qb5bo" path="res://Scenes/Microgames/mg_ferris.gd" id="1_vaitw"]
@@ -7,29 +7,29 @@
 [ext_resource type="Texture2D" uid="uid://l6n1lao5bynw" path="res://Traditional_Assets/images/ferris_wheel_mg_fg.png" id="4_v3d0w"]
 [ext_resource type="Texture2D" uid="uid://dl2vt4l8w8nd4" path="res://Traditional_Assets/images/couple_waiting.png" id="6_y2dw4"]
 
-[node name="MG_Ferris" type="Node2D"]
+[node name="MG_Ferris" type="Node2D" unique_id=70098806]
 script = ExtResource("1_vaitw")
 
-[node name="FerrisWheel" parent="." instance=ExtResource("1_t25qc")]
+[node name="FerrisWheel" parent="." unique_id=1888307903 instance=ExtResource("1_t25qc")]
 position = Vector2(160, 84)
 
-[node name="GondolaHolder" type="Node2D" parent="."]
+[node name="GondolaHolder" type="Node2D" parent="." unique_id=333863649]
 
-[node name="bg" type="Sprite2D" parent="."]
+[node name="bg" type="Sprite2D" parent="." unique_id=1578255680]
 z_index = -100
 position = Vector2(160, 90)
 texture = ExtResource("3_4l2l6")
 
-[node name="fg" type="Sprite2D" parent="."]
+[node name="fg" type="Sprite2D" parent="." unique_id=1892759731]
 z_index = 100
 position = Vector2(160, 111)
 texture = ExtResource("4_v3d0w")
 
-[node name="FerrisWheelForeground" type="Sprite2D" parent="."]
+[node name="FerrisWheelForeground" type="Sprite2D" parent="." unique_id=1254917693]
 z_index = 20
 position = Vector2(160, 123.5)
 texture = ExtResource("3_vaitw")
 
-[node name="Couple" type="Sprite2D" parent="."]
+[node name="Couple" type="Sprite2D" parent="." unique_id=249298050]
 position = Vector2(160, 160)
 texture = ExtResource("6_y2dw4")

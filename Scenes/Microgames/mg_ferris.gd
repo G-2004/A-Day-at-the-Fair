@@ -13,7 +13,7 @@ var open_gondola_spr = preload("res://Traditional_Assets/images/gond_open.png")
 var goal_gondola: int
 var finished := false
 var controls = [2]
-var instruction_text = "Get On"
+var instruction_text = "GET ON"
 var goal_angle = PI / 2
 
 func _ready():
@@ -53,11 +53,20 @@ func check_goal(wheel_rotation):
 	var difference = abs(angle_difference(current_goal_angle, goal_angle))
 	if difference < 0.1 && finished == false:
 		$FerrisWheel.set_rotation_speed(0)
-		finished = true
-		microgame_finished.emit(true)
+		if !finished:
+			finished = true
+			microgame_finished.emit(true)
+
+func victory_animation(success):
+	var sprite = Sprite2D.new()
+	sprite.texture = preload("res://Traditional_Assets/images/cutscenes/new_stuffie.png")
+	sprite.position = Vector2(160, 90)
+	add_child(sprite)
 
 func end_game():
-	finished = true
+	if !finished:
+		finished = true
+		microgame_finished.emit(false)
 #func _process(delta: float) -> void:
 #	check_goal()
 

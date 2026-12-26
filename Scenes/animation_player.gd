@@ -15,6 +15,8 @@ func hold_screen():
 	#Used to be a simple timer but was advancing while paused
 	var hold_time := 1.0
 	while hold_time > 0:
+		if !is_inside_tree():
+			return
 		if !get_tree().paused:
 			hold_time -= get_process_delta_time()
 		await get_tree().process_frame

@@ -1,12 +1,12 @@
-[gd_scene load_steps=3 format=3 uid="uid://bet1td0ie8k3u"]
+[gd_scene format=3 uid="uid://bet1td0ie8k3u"]
 
 [ext_resource type="Script" uid="uid://de28cki6qokdy" path="res://ferris_wheel.gd" id="1_fbwfx"]
 [ext_resource type="Texture2D" uid="uid://c66rni5d710qg" path="res://Traditional_Assets/images/wheel.png" id="2_fbwfx"]
 
-[node name="FerrisWheel" type="Node2D"]
+[node name="FerrisWheel" type="Node2D" unique_id=2143097581]
 script = ExtResource("1_fbwfx")
 
-[node name="WheelSprite" type="Sprite2D" parent="."]
+[node name="WheelSprite" type="Sprite2D" parent="." unique_id=1122655256]
 texture = ExtResource("2_fbwfx")
 
-[node name="gondolas" type="Node2D" parent="."]
+[node name="gondolas" type="Node2D" parent="." unique_id=1118913572]

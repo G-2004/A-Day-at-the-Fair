@@ -1,11 +1,11 @@
-[gd_scene load_steps=2 format=3 uid="uid://clhkqvmgfkqii"]
+[gd_scene format=3 uid="uid://clhkqvmgfkqii"]
 
 [ext_resource type="Script" uid="uid://dgj2yhkf8xun8" path="res://Scenes/Microgames/mg_horse_race.gd" id="1_xen7l"]
 
-[node name="MG_Horse_Race" type="Node2D"]
+[node name="MG_Horse_Race" type="Node2D" unique_id=902336650]
 script = ExtResource("1_xen7l")
 
-[node name="ColorRect" type="ColorRect" parent="."]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1611952221]
 offset_left = -25.0
 offset_top = -11.0
 offset_right = 344.0

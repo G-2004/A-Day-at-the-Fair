@@ -23,6 +23,23 @@
 [ext_resource type="AudioStream" uid="uid://dnjkrpui3gksb" path="res://Traditional_Assets/Audio/paper_rip_sfx/paper_rip_02.ogg" id="20_ype7x"]
 [ext_resource type="AudioStream" uid="uid://blvejnl2751jn" path="res://Traditional_Assets/Audio/paper_rip_sfx/paper_rip_03.ogg" id="21_7oln7"]
 [ext_resource type="AudioStream" uid="uid://3klhfltnhoon" path="res://Traditional_Assets/Audio/engine_01.ogg" id="22_ype7x"]
+[ext_resource type="AudioStream" uid="uid://cmeon4oh5us8b" path="res://Traditional_Assets/Audio/click_sfx/click_sfx_1.wav" id="24_ufe2k"]
+[ext_resource type="AudioStream" uid="uid://d124bgl0cms22" path="res://Traditional_Assets/Audio/click_sfx/click_sfx_2.wav" id="25_uj3df"]
+[ext_resource type="AudioStream" uid="uid://c8583sght045" path="res://Traditional_Assets/Audio/chunk_01.wav" id="26_uj3df"]
+[ext_resource type="AudioStream" uid="uid://d483yksyjb8x" path="res://Traditional_Assets/Audio/hoof_noise/clop_01.ogg" id="27_jcjfy"]
+[ext_resource type="AudioStream" uid="uid://2abhukyc3cxj" path="res://Traditional_Assets/Audio/hoof_noise/clop_02.ogg" id="28_rd4uy"]
+[ext_resource type="AudioStream" uid="uid://c7bxl5xng1deg" path="res://Traditional_Assets/Audio/hoof_noise/clop_03.ogg" id="29_yjwgl"]
+[ext_resource type="AudioStream" uid="uid://dkkss38l2egq4" path="res://Traditional_Assets/Audio/hoof_noise/clop_04.ogg" id="30_ovbke"]
+[ext_resource type="AudioStream" uid="uid://ec5pni7vn2nb" path="res://Traditional_Assets/Audio/hoof_noise/clop_05.ogg" id="31_n43ks"]
+[ext_resource type="AudioStream" uid="uid://b03fngacbd4ep" path="res://Traditional_Assets/Audio/hoof_noise/clop_06.ogg" id="32_lbkx3"]
+[ext_resource type="AudioStream" uid="uid://8nwga8g12yhu" path="res://Traditional_Assets/Audio/hoof_noise/clop_07.ogg" id="33_2bruv"]
+[ext_resource type="AudioStream" uid="uid://21g1npsuwsea" path="res://Traditional_Assets/Audio/hoof_noise/clop_09.ogg" id="34_44m2u"]
+[ext_resource type="AudioStream" uid="uid://djv7ssmbqup7d" path="res://Traditional_Assets/Audio/struggle_sfx/struggle_01.ogg" id="35_n43ks"]
+[ext_resource type="AudioStream" uid="uid://b64ucvu42rj0h" path="res://Traditional_Assets/Audio/struggle_sfx/struggle_02.ogg" id="36_lbkx3"]
+[ext_resource type="AudioStream" uid="uid://batrimf3p4vut" path="res://Traditional_Assets/Audio/struggle_sfx/struggle_03.ogg" id="37_2bruv"]
+[ext_resource type="AudioStream" uid="uid://fb3h4io15v28" path="res://Traditional_Assets/Audio/struggle_sfx/struggle_04.ogg" id="38_44m2u"]
+
+[sub_resource type="AudioStreamPolyphonic" id="AudioStreamPolyphonic_xen7l"]
 
 [node name="AudioManager" type="Node" unique_id=124408014]
 process_mode = 3
@@ -135,4 +152,70 @@ bus = &"SFX"
 [node name="Engine01_sfx" type="AudioStreamPlayer" parent="." unique_id=40363431]
 process_mode = 1
 stream = ExtResource("22_ype7x")
+bus = &"SFX"
+
+[node name="Click01_sfx" type="AudioStreamPlayer" parent="." unique_id=632076525]
+process_mode = 1
+stream = ExtResource("24_ufe2k")
+bus = &"SFX"
+
+[node name="Click02_sfx" type="AudioStreamPlayer" parent="." unique_id=1904509267]
+process_mode = 1
+stream = ExtResource("25_uj3df")
+bus = &"SFX"
+
+[node name="Chunk01_sfx" type="AudioStreamPlayer" parent="." unique_id=1407406786]
+process_mode = 1
+stream = ExtResource("26_uj3df")
+bus = &"SFX"
+
+[node name="Clop01_sfx" type="AudioStreamPlayer" parent="." unique_id=1444829607]
+stream = ExtResource("27_jcjfy")
+bus = &"SFX"
+
+[node name="Clop02_sfx" type="AudioStreamPlayer" parent="." unique_id=1332324764]
+stream = ExtResource("28_rd4uy")
+bus = &"SFX"
+
+[node name="Clop03_sfx" type="AudioStreamPlayer" parent="." unique_id=617344881]
+stream = ExtResource("29_yjwgl")
+bus = &"SFX"
+
+[node name="Clop04_sfx" type="AudioStreamPlayer" parent="." unique_id=864781745]
+stream = ExtResource("30_ovbke")
+bus = &"SFX"
+
+[node name="Clop05_sfx" type="AudioStreamPlayer" parent="." unique_id=1194537978]
+stream = ExtResource("31_n43ks")
+bus = &"SFX"
+
+[node name="Clop06_sfx" type="AudioStreamPlayer" parent="." unique_id=1788233336]
+stream = ExtResource("32_lbkx3")
+bus = &"SFX"
+
+[node name="Clop07_sfx" type="AudioStreamPlayer" parent="." unique_id=1190419885]
+stream = ExtResource("33_2bruv")
+bus = &"SFX"
+
+[node name="Clop09_sfx" type="AudioStreamPlayer" parent="." unique_id=1063388759]
+stream = ExtResource("34_44m2u")
+bus = &"SFX"
+
+[node name="??? Polyphony Test" type="AudioStreamPlayer" parent="." unique_id=699452098]
+stream = SubResource("AudioStreamPolyphonic_xen7l")
+
+[node name="Struggle01_sfx" type="AudioStreamPlayer" parent="." unique_id=395727910]
+stream = ExtResource("35_n43ks")
+bus = &"SFX"
+
+[node name="Struggle02_sfx" type="AudioStreamPlayer" parent="." unique_id=596538246]
+stream = ExtResource("36_lbkx3")
+bus = &"SFX"
+
+[node name="Struggle03_sfx" type="AudioStreamPlayer" parent="." unique_id=154685887]
+stream = ExtResource("37_2bruv")
+bus = &"SFX"
+
+[node name="Struggle04_sfx" type="AudioStreamPlayer" parent="." unique_id=1615796659]
+stream = ExtResource("38_44m2u")
 bus = &"SFX"

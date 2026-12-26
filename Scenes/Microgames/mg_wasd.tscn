@@ -21,6 +21,22 @@ region = Rect2(120, 0, 60, 120)
 atlas = ExtResource("3_xhp73")
 region = Rect2(180, 0, 60, 120)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_0vxqy"]
+atlas = ExtResource("3_xhp73")
+region = Rect2(240, 0, 60, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s6vco"]
+atlas = ExtResource("3_xhp73")
+region = Rect2(300, 0, 60, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d2uho"]
+atlas = ExtResource("3_xhp73")
+region = Rect2(360, 0, 60, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bk15c"]
+atlas = ExtResource("3_xhp73")
+region = Rect2(420, 0, 60, 120)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_0vxqy"]
 animations = [{
 "frames": [{
@@ -50,6 +66,28 @@ animations = [{
 "loop": 1,
 "name": &"struggle",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0vxqy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s6vco")
+}],
+"loop": 1,
+"name": &"struggle_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d2uho")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bk15c")
+}],
+"loop": 1,
+"name": &"struggle_up",
+"speed": 5.0
 }]
 
 [node name="MG_WASD" type="Node2D" unique_id=584649186]
@@ -65,5 +103,5 @@ texture = ExtResource("2_n5268")
 [node name="SwordStone" type="AnimatedSprite2D" parent="." unique_id=1084177167]
 position = Vector2(165, 125)
 sprite_frames = SubResource("SpriteFrames_0vxqy")
-animation = &"struggle"
+animation = &"struggle_up"
 script = ExtResource("4_0ldig")

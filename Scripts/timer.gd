@@ -3,8 +3,6 @@ extends Node #Timer
 signal time_changed(time_left)
 signal timer_finished
 
-@onready var timer_bar = $TimerBar
-
 var time_limit: float = 10.0
 var time_left: float = 0.0
 var running := false

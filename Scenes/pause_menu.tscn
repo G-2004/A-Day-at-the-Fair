@@ -3,11 +3,19 @@
 [ext_resource type="Script" uid="uid://cip8ru4bl7u6x" path="res://Scenes/pause_menu.gd" id="1_1och7"]
 [ext_resource type="Script" uid="uid://jcyl21s73i2e" path="res://quit_button.gd" id="1_k0w1u"]
 [ext_resource type="Script" uid="uid://bgqij2l1m1xnx" path="res://Scenes/resume.gd" id="2_1och7"]
-[ext_resource type="Texture2D" uid="uid://cnx1vohvqpvy2" path="res://Traditional_Assets/images/quit.png" id="2_vmyb1"]
-[ext_resource type="Texture2D" uid="uid://cpw17853p8uh0" path="res://Traditional_Assets/images/quit_hover.png" id="3_myy0f"]
-[ext_resource type="Texture2D" uid="uid://6tcplltmqhg3" path="res://Traditional_Assets/images/settings.png" id="6_u8tnp"]
-[ext_resource type="Texture2D" uid="uid://bhehyhccacqmo" path="res://Traditional_Assets/images/settings_hover.png" id="7_stj27"]
+[ext_resource type="Texture2D" uid="uid://0j7i0qw7psik" path="res://Traditional_Assets/images/buttons/resume_button.png" id="2_uscpe"]
+[ext_resource type="Texture2D" uid="uid://b1ebt6w1xiuaf" path="res://Traditional_Assets/images/buttons/settings_button.png" id="3_ix48p"]
+[ext_resource type="Texture2D" uid="uid://wlbffknolbif" path="res://Traditional_Assets/images/buttons/resume_button_hov.png" id="3_taale"]
+[ext_resource type="Texture2D" uid="uid://db5et2tieoxhx" path="res://Traditional_Assets/images/buttons/settings_button_hov.png" id="4_524vl"]
+[ext_resource type="Texture2D" uid="uid://dmwj7uodkoaio" path="res://Traditional_Assets/images/buttons/resume_button_active.png" id="4_q7fiq"]
+[ext_resource type="Texture2D" uid="uid://dewwgsj650cai" path="res://Traditional_Assets/images/buttons/settings_button_active.png" id="5_0fi7f"]
+[ext_resource type="Texture2D" uid="uid://bqhoqdi034ty1" path="res://Traditional_Assets/images/buttons/quit_button.png" id="6_stj27"]
+[ext_resource type="Texture2D" uid="uid://dy02yhgu52u86" path="res://Traditional_Assets/images/buttons/quit_button_hov.png" id="7_ix48p"]
+[ext_resource type="Texture2D" uid="uid://sfi10iud5hlm" path="res://Traditional_Assets/images/buttons/quit_button_active.png" id="8_524vl"]
 [ext_resource type="Script" uid="uid://dn8huc1nmxjo6" path="res://Scenes/settings_button.gd" id="8_ix48p"]
+[ext_resource type="Texture2D" uid="uid://u4io0e5i2d18" path="res://Traditional_Assets/images/buttons/menu_button.png" id="10_6wqnn"]
+[ext_resource type="Script" uid="uid://dfwjht41s8giq" path="res://Scenes/main_menu_button.gd" id="10_taale"]
+[ext_resource type="Texture2D" uid="uid://cihgx7egxse0n" path="res://Traditional_Assets/images/buttons/menu_button_hov.png" id="11_1ymcx"]
 
 [node name="PauseMenu" type="Control" unique_id=507461183]
 process_mode = 2
@@ -19,31 +27,45 @@ script = ExtResource("1_1och7")
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1240483148]
 z_index = 1000
 layout_mode = 0
-offset_top = 27.0
+offset_top = 51.0
 offset_right = 320.0
-offset_bottom = 187.0
+offset_bottom = 211.0
 
-[node name="Resume" type="Button" parent="VBoxContainer" unique_id=1079293369]
+[node name="Resume" type="TextureButton" parent="VBoxContainer" unique_id=1813967624]
 z_index = 1001
 layout_mode = 2
-text = "Resume"
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("2_uscpe")
+texture_hover = ExtResource("3_taale")
+texture_focused = ExtResource("4_q7fiq")
 script = ExtResource("2_1och7")
 
 [node name="SettingsButton" type="TextureButton" parent="VBoxContainer" unique_id=1738245342]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-texture_normal = ExtResource("6_u8tnp")
-texture_hover = ExtResource("7_stj27")
+texture_normal = ExtResource("3_ix48p")
+texture_hover = ExtResource("4_524vl")
+texture_focused = ExtResource("5_0fi7f")
 script = ExtResource("8_ix48p")
+
+[node name="MainMenuButton" type="TextureButton" parent="VBoxContainer" unique_id=304195473]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("10_6wqnn")
+texture_hover = ExtResource("11_1ymcx")
+script = ExtResource("10_taale")
 
 [node name="QuitButton" type="TextureButton" parent="VBoxContainer" unique_id=981886007]
 z_index = 1001
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-texture_normal = ExtResource("2_vmyb1")
-texture_hover = ExtResource("3_myy0f")
+texture_normal = ExtResource("6_stj27")
+texture_hover = ExtResource("7_ix48p")
+texture_focused = ExtResource("8_524vl")
 script = ExtResource("1_k0w1u")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1858852743]
@@ -54,7 +76,10 @@ offset_top = -2.0
 offset_right = 323.0
 offset_bottom = 183.0
 mouse_filter = 2
-color = Color(0, 0, 0, 0.501961)
+color = Color(0, 0, 0, 0.78431374)
 
+[connection signal="mouse_entered" from="VBoxContainer/Resume" to="VBoxContainer/Resume" method="_on_hover"]
+[connection signal="mouse_exited" from="VBoxContainer/Resume" to="VBoxContainer/Resume" method="_on_hover_stop"]
 [connection signal="pressed" from="VBoxContainer/SettingsButton" to="VBoxContainer/SettingsButton" method="_on_pressed"]
+[connection signal="pressed" from="VBoxContainer/MainMenuButton" to="VBoxContainer/MainMenuButton" method="_on_pressed"]
 [connection signal="pressed" from="VBoxContainer/QuitButton" to="VBoxContainer/QuitButton" method="_on_pressed"]

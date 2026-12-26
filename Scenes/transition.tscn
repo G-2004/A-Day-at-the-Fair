@@ -1,8 +1,9 @@
-[gd_scene load_steps=12 format=3 uid="uid://b75jqewyehunk"]
+[gd_scene format=3 uid="uid://b75jqewyehunk"]
 
 [ext_resource type="Script" uid="uid://dj34ye5d4p05b" path="res://Scenes/transition.gd" id="1_jnsx0"]
 [ext_resource type="Texture2D" uid="uid://b6jgst3hxbpo3" path="res://simple_trans.png" id="2_vlteq"]
 [ext_resource type="Script" uid="uid://17jrhl3qvwqg" path="res://Scenes/animation_player.gd" id="3_3nmoj"]
+[ext_resource type="FontFile" uid="uid://duc3o6w8ku67f" path="res://Traditional_Assets/images/aseprite_files/MindPopped.png" id="4_3nmoj"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nshyj"]
 atlas = ExtResource("2_vlteq")
@@ -44,7 +45,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_mkumt")
 }],
-"loop": false,
+"loop": 0,
 "name": &"cover",
 "speed": 30.0
 }, {
@@ -70,7 +71,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_dprd5")
 }],
-"loop": false,
+"loop": 0,
 "name": &"default",
 "speed": 30.0
 }, {
@@ -78,7 +79,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_s7ldf")
 }],
-"loop": false,
+"loop": 0,
 "name": &"hold",
 "speed": 30.0
 }, {
@@ -92,55 +93,59 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_dprd5")
 }],
-"loop": false,
+"loop": 0,
 "name": &"reveal",
 "speed": 30.0
 }]
 
-[node name="Transition" type="Node2D"]
+[node name="Transition" type="Node2D" unique_id=236158704]
 script = ExtResource("1_jnsx0")
 
-[node name="ScoreLocator" type="Node2D" parent="."]
+[node name="ScoreLocator" type="Node2D" parent="." unique_id=1156243487]
 
-[node name="Score" type="Marker2D" parent="ScoreLocator"]
+[node name="Score" type="Marker2D" parent="ScoreLocator" unique_id=1884391114]
 position = Vector2(160, 25)
 
-[node name="ScoreHolder" type="Node2D" parent="."]
+[node name="ScoreHolder" type="Node2D" parent="." unique_id=1970257187]
 
-[node name="Directive" type="Node2D" parent="."]
+[node name="Directive" type="Node2D" parent="." unique_id=1557787477]
 
-[node name="LifeLocator" type="Node2D" parent="."]
+[node name="LifeLocator" type="Node2D" parent="." unique_id=390490972]
 
-[node name="Life1" type="Marker2D" parent="LifeLocator"]
+[node name="Life1" type="Marker2D" parent="LifeLocator" unique_id=1185651014]
 position = Vector2(40, 20)
 
-[node name="Life2" type="Marker2D" parent="LifeLocator"]
+[node name="Life2" type="Marker2D" parent="LifeLocator" unique_id=358007854]
 position = Vector2(80, 30)
 
-[node name="Life3" type="Marker2D" parent="LifeLocator"]
+[node name="Life3" type="Marker2D" parent="LifeLocator" unique_id=890945479]
 position = Vector2(240, 30)
 
-[node name="Life4" type="Marker2D" parent="LifeLocator"]
+[node name="Life4" type="Marker2D" parent="LifeLocator" unique_id=1301963378]
 position = Vector2(280, 20)
 
-[node name="LifeHolder" type="Node2D" parent="."]
+[node name="LifeHolder" type="Node2D" parent="." unique_id=1907248379]
 
-[node name="AnimationPlayer" type="Node" parent="."]
+[node name="AnimationPlayer" type="Node" parent="." unique_id=1146446973]
 script = ExtResource("3_3nmoj")
 
-[node name="WipeAnimation" type="AnimatedSprite2D" parent="AnimationPlayer"]
+[node name="WipeAnimation" type="AnimatedSprite2D" parent="AnimationPlayer" unique_id=1987622106]
 position = Vector2(160, 90)
 sprite_frames = SubResource("SpriteFrames_slooa")
 animation = &"reveal"
 
-[node name="InfoHolder" type="Node2D" parent="."]
+[node name="InfoHolder" type="Node2D" parent="." unique_id=652032440]
 
-[node name="InstructionLabel" type="Label" parent="."]
+[node name="InstructionLabel" type="Label" parent="." unique_id=1111166278]
 visible = false
 z_index = 500
 offset_top = 40.0
 offset_right = 320.0
 offset_bottom = 63.0
-text = "DummyText"
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("4_3nmoj")
+theme_override_font_sizes/font_size = 12
+text = "DUMMY TEXT"
 horizontal_alignment = 1
 vertical_alignment = 1

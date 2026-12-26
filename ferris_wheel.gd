@@ -9,6 +9,8 @@ var angle_delta: float
 var grab_offset: float
 var rotation_speed = 0.05
 
+var base_rotation = 0
+
 
 func getMousePos():
 	var mouse_pos = get_global_mouse_position()
@@ -38,9 +40,16 @@ func _process(delta):
 		$WheelSprite.rotation = move_toward($WheelSprite.rotation, target_rotation, rotation_speed * delta)
 		#place_gondolas($WheelSprite.rotation)
 		wheel_rotated.emit($WheelSprite.rotation)
+		check_rotation_change($WheelSprite.rotation)
 	else:
 		dragging = false
 
 	if dragging == true: # who knows what I was gonna put here
 		pass
-		
+
+func check_rotation_change(input_rotation):
+	var difference = angle_difference(base_rotation, input_rotation)
+
+	if abs(difference) >= deg_to_rad(11):
+		base_rotation = input_rotation
+		AudioManager.play_click()

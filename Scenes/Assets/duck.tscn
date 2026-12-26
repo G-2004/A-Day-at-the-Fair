@@ -2,6 +2,11 @@
 
 [ext_resource type="Texture2D" uid="uid://2q1xsreast42" path="res://targetDuck.png" id="1_r8k62"]
 [ext_resource type="Script" uid="uid://8qfnwx8gudhe" path="res://Scenes/Assets/duck.gd" id="1_v1dtq"]
+[ext_resource type="Shader" uid="uid://cqtqu3rowm3br" path="res://Scenes/Assets/duck.gdshader" id="2_6ryb5"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tweeh"]
+shader = ExtResource("2_6ryb5")
+shader_parameter/cutoff_y = 0.8
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tvw4f"]
 size = Vector2(45, 28)
@@ -11,6 +16,8 @@ texture_filter = 1
 script = ExtResource("1_v1dtq")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=641396715]
+material = SubResource("ShaderMaterial_tweeh")
+position = Vector2(0, 32)
 texture = ExtResource("1_r8k62")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=383900206]

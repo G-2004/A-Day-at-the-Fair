@@ -7,7 +7,7 @@ signal microgame_finished(success)
 
 var finished := false
 var controls = [2]
-var instruction_text = "Throw In"
+var instruction_text = "THROW IN"
 func _ready() -> void:
 	CursorManager.set_cursor("pointer")
 	
@@ -21,10 +21,18 @@ func _ready() -> void:
 	
 	ball.ballinbowl.connect(win)
 	
+func victory_animation(success):
+	var sprite = Sprite2D.new()
+	sprite.texture = preload("res://Traditional_Assets/images/cutscenes/new_stuffie.png")
+	sprite.position = Vector2(160, 90)
+	add_child(sprite)
+	
 func win():
 	if !finished:
 		finished = true
 		microgame_finished.emit(true)
 
 func end_game():
-	finished = true
+	if !finished:
+		finished = true
+		microgame_finished.emit(false)

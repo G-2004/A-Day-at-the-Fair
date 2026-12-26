@@ -1,16 +1,16 @@
-[gd_scene load_steps=5 format=3 uid="uid://jp8p4i2rdkl0"]
+[gd_scene format=3 uid="uid://jp8p4i2rdkl0"]
 
 [ext_resource type="Script" uid="uid://bh1sch81efw5n" path="res://microgame_manager.gd" id="1_e3wl1"]
 [ext_resource type="PackedScene" uid="uid://doshl10bp3ddm" path="res://Scenes/timer.tscn" id="2_lodvu"]
 [ext_resource type="PackedScene" uid="uid://jicwwx0gruwt" path="res://Scenes/timer_bar.tscn" id="3_gc32r"]
 [ext_resource type="PackedScene" uid="uid://b75jqewyehunk" path="res://Scenes/transition.tscn" id="4_flsm5"]
 
-[node name="MicrogameManager" type="Node"]
+[node name="MicrogameManager" type="Node" unique_id=1509220233]
 script = ExtResource("1_e3wl1")
 
-[node name="Timer" parent="." instance=ExtResource("2_lodvu")]
+[node name="Timer" parent="." unique_id=1233427567 instance=ExtResource("2_lodvu")]
 
-[node name="TimerBar" parent="." instance=ExtResource("3_gc32r")]
+[node name="TimerBar" parent="." unique_id=384243668 instance=ExtResource("3_gc32r")]
 position = Vector2(9, 157)
 
-[node name="Transition" parent="." instance=ExtResource("4_flsm5")]
+[node name="Transition" parent="." unique_id=616998256 instance=ExtResource("4_flsm5")]

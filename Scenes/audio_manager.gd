@@ -26,8 +26,120 @@ func update_sfx_volume(new_volume):
 	sfx_volume)
 	
 ##############################################
+
+var music_pitch := 1.0
+
+func set_pitch_msc(pitch):
+	music_pitch = pitch
+	$GetLow_msc.pitch_scale = music_pitch
+
 func play_get_low():
 	$GetLow_msc.play()
+	
+#########################
+func stop_all_sfx():
+	for sfx in get_children():
+		if sfx is AudioStreamPlayer:
+			if sfx.bus == "SFX":
+				sfx.stop()
+
+func play_chunk():
+	$Chunk01_sfx.play()
+	
+func play_struggle(override = 0):
+	var x = randi_range(1, 4)
+	if override != 0:
+		x = override
+	match x:
+		1: 
+			play_struggle_01()
+		2: 
+			play_struggle_02()
+		3: 
+			play_struggle_03()
+		4: 
+			play_struggle_04()
+		_: 
+			play_struggle_01()
+
+func play_struggle_01():
+	$Struggle01_sfx.play()
+
+func play_struggle_02():
+	$Struggle02_sfx.play()
+
+func play_struggle_03():
+	$Struggle03_sfx.play()
+
+func play_struggle_04():
+	$Struggle04_sfx.play()
+	
+func play_clop():
+	var x = randi_range(1, 8)
+	match x:
+		1: 
+			play_clop_01()
+		2: 
+			play_clop_02()
+		3: 
+			play_clop_03()
+		4: 
+			play_clop_04()
+		5: 
+			play_clop_05()
+		6: 
+			play_clop_06()
+		7: 
+			play_clop_07()
+		8: 
+			play_clop_09()
+		_: 
+			play_clop_01()
+
+func play_clop_01():
+	$Clop01_sfx.play()
+
+func play_clop_02():
+	$Clop02_sfx.play()
+
+func play_clop_03():
+	$Clop03_sfx.play()
+
+func play_clop_04():
+	$Clop04_sfx.play()
+
+func play_clop_05():
+	$Clop05_sfx.play()
+
+func play_clop_06():
+	$Clop06_sfx.play()
+
+func play_clop_07():
+	$Clop07_sfx.play()
+
+func play_clop_09():
+	$Clop09_sfx.play()
+	
+func play_click_pause():
+	var click = $Click01_sfx.duplicate()
+	click.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(click)
+	click.play()
+	
+func play_click():
+	var x = randi_range(1, 2)
+	match x:
+		1:
+			play_click_01()
+		2:
+			play_click_02()
+		_:
+			play_click_01()
+			
+func play_click_01():
+	$Click01_sfx.play()
+func play_click_02():
+	$Click02_sfx.play()
 
 func play_engine_01():
 	var db = randi_range(-28, -35)

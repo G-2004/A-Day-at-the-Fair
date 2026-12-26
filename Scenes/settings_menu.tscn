@@ -255,6 +255,8 @@ offset_bottom = 183.0
 mouse_filter = 2
 color = Color(0, 0, 0, 0.78431374)
 
+[connection signal="mouse_entered" from="VBoxContainer/BackButton" to="VBoxContainer/BackButton" method="_on_hover"]
+[connection signal="mouse_exited" from="VBoxContainer/BackButton" to="VBoxContainer/BackButton" method="_on_hover_stop"]
 [connection signal="value_changed" from="VBoxContainer/StupidSizingSavior/MasterAudioSlider" to="VBoxContainer/StupidSizingSavior/MasterAudioSlider" method="_on_value_changed"]
 [connection signal="value_changed" from="VBoxContainer/StupidSizingSavior/MusicAudioSlider" to="VBoxContainer/StupidSizingSavior/MusicAudioSlider" method="_on_value_changed"]
 [connection signal="value_changed" from="VBoxContainer/StupidSizingSavior/SfxAudioSlider" to="VBoxContainer/StupidSizingSavior/SfxAudioSlider" method="_on_value_changed"]

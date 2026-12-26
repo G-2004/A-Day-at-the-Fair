@@ -4,7 +4,7 @@ extends Node2D
 @export var time_limit := 10.0
 var finished := false
 var controls = [2]
-var instruction_text = "Hit"
+var instruction_text = "HIT"
 signal microgame_finished(success)
 
 func _ready():
@@ -15,16 +15,19 @@ func _ready():
 	time_limit = time_limit / speed
 	
 	$ObjectManager/Target.target_hit.connect(_on_target_hit)
-	#timer.start(10.0)
-	#timer.timer_finished.connect(game_over)
+	
+func victory_animation(success):
+	var sprite = Sprite2D.new()
+	sprite.texture = preload("res://Traditional_Assets/images/cutscenes/new_stuffie.png")
+	sprite.position = Vector2(160, 90)
+	add_child(sprite)
 	
 func game_over():
-	finished = true
-	microgame_finished.emit(false)
-	#print("Time's up!")
+	if !finished:
+		microgame_finished.emit(false)
+		finished = true
 	
 func _on_target_hit() -> void:
 	if finished == false:
-		print("win")
 		finished = true
 		microgame_finished.emit(true)

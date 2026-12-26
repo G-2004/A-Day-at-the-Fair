@@ -19,7 +19,7 @@ var horse_jump_heights = [3.0, 6.0, 8.0]
 var jump_height = 3.0
 var horse_moving := false
 var controls = [1]
-var instruction_text = "Mash"
+var instruction_text = "MASH"
 var move_progress := 0.0
 var move_duration := 0.13
 var move_start_x := 0.0
@@ -88,10 +88,6 @@ func _ready() -> void:
 		if horse == player_horse:
 			horse.get_node("Sprite2D").texture = horse1_spr
 
-
-func end_game():
-	finished = true
-
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("ui_accept") && !finished && !horse_moving:
 		move_distance = horse_move_speeds.pick_random()
@@ -100,6 +96,7 @@ func _process(delta: float) -> void:
 		move_start_x = player_horse.position.x
 		move_start_y = player_horse.position.y
 		jump_height = horse_jump_heights.pick_random()
+		AudioManager.play_clop()
 		
 	if horse_moving == true:
 		move_progress += delta / move_duration
@@ -118,7 +115,7 @@ func _process(delta: float) -> void:
 	if move_progress >= 1.0:
 			horse_moving = false
 	if player_horse.position.x >= 260 && !finished:
-		end_game()
+		finished = true
 		microgame_finished.emit(true)
 
 #NPC horses AI
@@ -131,6 +128,7 @@ func _process(delta: float) -> void:
 			horse.self_move_start_x = horse.position.x
 			horse.self_move_start_y = horse.position.y
 			horse.jump_height = horse.jump_heights_array.pick_random()
+			AudioManager.play_clop()
 		
 		if horse.is_moving == true:
 			horse.self_move_progress += delta/horse.self_move_duration
@@ -146,5 +144,11 @@ func _process(delta: float) -> void:
 		if horse.position.x >= 260:
 			horse.is_finished = true
 			if !finished:
-				end_game()
+				finished = true
 				microgame_finished.emit(false)
+				
+func victory_animation(success):
+	var sprite = Sprite2D.new()
+	sprite.texture = preload("res://Traditional_Assets/images/cutscenes/new_stuffie.png")
+	sprite.position = Vector2(160, 90)
+	add_child(sprite)

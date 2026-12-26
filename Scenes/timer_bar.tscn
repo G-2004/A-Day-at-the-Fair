@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://jicwwx0gruwt"]
+[gd_scene format=3 uid="uid://jicwwx0gruwt"]
 
 [ext_resource type="Script" uid="uid://da2c0s6l1n3u" path="res://Scripts/timer_bar.gd" id="1_vvogj"]
 [ext_resource type="Texture2D" uid="uid://bqklrmh4qjqs7" path="res://Traditional_Assets/animations/ticketTimer.png" id="2_5ajyq"]
@@ -84,16 +84,16 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_p13dv")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 5.0
 }]
 
-[node name="TimerBar" type="Node2D"]
+[node name="TimerBar" type="Node2D" unique_id=1036734788]
 z_index = 1000
 script = ExtResource("1_vvogj")
 
-[node name="TicketTimer" type="AnimatedSprite2D" parent="."]
+[node name="TicketTimer" type="AnimatedSprite2D" parent="." unique_id=276105212]
 position = Vector2(151, 9)
 sprite_frames = SubResource("SpriteFrames_m8kn8")
 script = ExtResource("3_tmt5q")

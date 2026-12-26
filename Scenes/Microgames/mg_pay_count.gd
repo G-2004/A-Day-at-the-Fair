@@ -22,7 +22,7 @@ var start_x = 160
 var spacing = 14
 var coin_scene = preload("res://Scenes/Assets/coin.tscn")
 var controls = [2]
-var instruction_text = "Pay"
+var instruction_text = "PAY"
 var coin_values = [1, 5, 10, 25]
 var total_coins := 0
 var needed_value := 0
@@ -89,3 +89,9 @@ func _process(delta: float) -> void:
 func game_over():
 	finished = true
 	microgame_finished.emit(false)
+	
+func victory_animation(success):
+	var sprite = Sprite2D.new()
+	sprite.texture = preload("res://Traditional_Assets/images/cutscenes/new_stuffie.png")
+	sprite.position = Vector2(160, 90)
+	add_child(sprite)

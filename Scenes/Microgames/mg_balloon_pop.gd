@@ -31,8 +31,9 @@ var balloon_positions = [
 	Vector2(260, 135)
 ]
 var controls = [2]
-var instruction_text = "Pop"
+var instruction_text = "POP"
 @export var time_limit := 10.0
+var finished := false
 
 func _ready():
 	CursorManager.set_cursor("pointer")
@@ -61,14 +62,23 @@ func _ready():
 			balloon.position = balloon_coordinates.position
 			balloon.balloon_popped.connect(_on_balloon_popped)
 			add_child(balloon)
-	#timer.start(10.0)
-	#timer.timer_finished.connect(game_over)
+	
+func victory_animation(success):
+	var sprite = Sprite2D.new()
+	if success:
+		sprite.texture = preload("res://Traditional_Assets/images/cutscenes/new_stuffie.png")
+	else:
+		sprite.texture = preload("res://Traditional_Assets/images/cutscenes/oopsie.png")
+	sprite.position = Vector2(160, 90)
+	add_child(sprite)
 
 func game_over():
-	microgame_finished.emit(false)
+	if !finished:
+		microgame_finished.emit(false)
+		finished = true
 
 func _on_balloon_popped() -> void:
 	balloon_popped += 1
 
-	if balloon_popped >= balloon_total:
+	if balloon_popped >= balloon_total && !finished:
 		microgame_finished.emit(true)

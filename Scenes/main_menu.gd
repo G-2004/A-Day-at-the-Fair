@@ -7,7 +7,7 @@ var paused := false
 var pause_menu
 
 func _ready() -> void:
-	Input.mouse_mode = Input.MOUSE_MODE_CONFINED_HIDDEN
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	AudioManager.play_get_low()
 
 #func _input(event: InputEvent) -> void:
